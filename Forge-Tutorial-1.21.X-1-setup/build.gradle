@@ -82,6 +82,10 @@ minecraft {
         client {
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             property 'forge.enabledGameTestNamespaces', mod_id
+            // Optional: MC_QUICKPLAY=<world folder> starts the client directly into that world
+            if (System.getenv('MC_QUICKPLAY')) {
+                args '--quickPlaySingleplayer', System.getenv('MC_QUICKPLAY')
+            }
         }
 
         server {
@@ -145,6 +149,14 @@ dependencies {
     
     // Hack fix for now, force jopt-simple to be exactly 5.0.4 because Mojang ships that version, but some transitive dependencies request 6.0+ 
     implementation('net.sf.jopt-simple:jopt-simple:5.0.4') { version { strictly '5.0.4' } }
+
+    // Unit tests for the circuit simulator (pure Java, no Minecraft required)
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test', Test).configure {
+    useJUnitPlatform()
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "electronicsmod:block/tin_block"
+    }
+  }
+}

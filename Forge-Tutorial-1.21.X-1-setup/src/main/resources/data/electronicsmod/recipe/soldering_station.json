@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PRP",
+    "III"
+  ],
+  "key": {
+    "P": {
+      "item": "electronicsmod:pcb"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "electronicsmod:soldering_station",
+    "count": 1
+  }
+}

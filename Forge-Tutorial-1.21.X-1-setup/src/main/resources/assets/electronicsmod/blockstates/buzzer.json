@@ -1,0 +1,80 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "electronicsmod:block/buzzer",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "soldered": "true"
+      },
+      "apply": {
+        "model": "electronicsmod:block/solder_two",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "electronicsmod:block/buzzer",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "soldered": "true"
+      },
+      "apply": {
+        "model": "electronicsmod:block/solder_two",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "electronicsmod:block/buzzer",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "soldered": "true"
+      },
+      "apply": {
+        "model": "electronicsmod:block/solder_two",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "electronicsmod:block/buzzer",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "soldered": "true"
+      },
+      "apply": {
+        "model": "electronicsmod:block/solder_two",
+        "y": 270
+      }
+    }
+  ]
+}

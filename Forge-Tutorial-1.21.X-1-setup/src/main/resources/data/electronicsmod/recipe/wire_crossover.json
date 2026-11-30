@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "electronicsmod:copper_wire"
+    },
+    {
+      "item": "electronicsmod:copper_wire"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    }
+  ],
+  "result": {
+    "id": "electronicsmod:wire_crossover",
+    "count": 2
+  }
+}

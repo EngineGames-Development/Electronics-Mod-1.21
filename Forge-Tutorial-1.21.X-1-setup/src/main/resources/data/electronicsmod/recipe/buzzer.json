@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:note_block"
+    },
+    {
+      "item": "electronicsmod:copper_wire"
+    }
+  ],
+  "result": {
+    "id": "electronicsmod:buzzer",
+    "count": 1
+  }
+}

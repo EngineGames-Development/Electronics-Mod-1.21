@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "W",
+    "F",
+    "W"
+  ],
+  "key": {
+    "W": {
+      "item": "electronicsmod:copper_wire"
+    },
+    "F": {
+      "item": "electronicsmod:carbon_film"
+    }
+  },
+  "result": {
+    "id": "electronicsmod:resistor",
+    "count": 4
+  }
+}

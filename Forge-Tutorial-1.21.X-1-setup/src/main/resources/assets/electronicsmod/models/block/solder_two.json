@@ -1,0 +1,148 @@
+{
+  "credit": "Built in Blender with tools/blender/build_models.py",
+  "ambientocclusion": false,
+  "textures": {
+    "solder": "electronicsmod:block/solder",
+    "particle": "electronicsmod:block/solder"
+  },
+  "elements": [
+    {
+      "name": "solder_two.00",
+      "from": [
+        6.5,
+        0.0,
+        0.5
+      ],
+      "to": [
+        9.5,
+        1.5,
+        2.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            6.5,
+            13.5,
+            9.5,
+            15.5
+          ],
+          "texture": "#solder"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#solder"
+        },
+        "north": {
+          "uv": [
+            6.5,
+            14.5,
+            9.5,
+            16.0
+          ],
+          "texture": "#solder"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            14.5,
+            9.5,
+            16.0
+          ],
+          "texture": "#solder"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            14.5,
+            2.5,
+            16.0
+          ],
+          "texture": "#solder"
+        },
+        "east": {
+          "uv": [
+            13.5,
+            14.5,
+            15.5,
+            16.0
+          ],
+          "texture": "#solder"
+        }
+      }
+    },
+    {
+      "name": "solder_two.01",
+      "from": [
+        6.5,
+        0.0,
+        13.5
+      ],
+      "to": [
+        9.5,
+        1.5,
+        15.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            6.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#solder"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            13.5,
+            9.5,
+            15.5
+          ],
+          "texture": "#solder"
+        },
+        "north": {
+          "uv": [
+            6.5,
+            14.5,
+            9.5,
+            16.0
+          ],
+          "texture": "#solder"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            14.5,
+            9.5,
+            16.0
+          ],
+          "texture": "#solder"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            14.5,
+            15.5,
+            16.0
+          ],
+          "texture": "#solder"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            14.5,
+            2.5,
+            16.0
+          ],
+          "texture": "#solder"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "electronicsmod:block/led_base",
+  "textures": {
+    "led": "electronicsmod:block/led_blue_on",
+    "particle": "electronicsmod:block/led_blue_on"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "WWW"
+  ],
+  "key": {
+    "S": {
+      "item": "electronicsmod:silicon_wafer"
+    },
+    "W": {
+      "item": "electronicsmod:copper_wire"
+    }
+  },
+  "result": {
+    "id": "electronicsmod:npn_transistor",
+    "count": 2
+  }
+}

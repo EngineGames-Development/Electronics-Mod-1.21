@@ -1,0 +1,361 @@
+{
+  "credit": "Built in Blender with tools/blender/build_models.py",
+  "ambientocclusion": false,
+  "textures": {
+    "front": "electronicsmod:block/oscilloscope_front",
+    "side": "electronicsmod:block/instrument_side",
+    "top": "electronicsmod:block/instrument_top",
+    "plus": "electronicsmod:block/terminal_plus",
+    "minus": "electronicsmod:block/terminal_minus",
+    "knob": "electronicsmod:block/knob",
+    "particle": "electronicsmod:block/instrument_side"
+  },
+  "elements": [
+    {
+      "name": "oscilloscope.00",
+      "from": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#top"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#top"
+        },
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#front"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "oscilloscope.01",
+      "from": [
+        3.0,
+        2.0,
+        -1.0
+      ],
+      "to": [
+        5.0,
+        4.0,
+        0.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            3.0,
+            16.0,
+            5.0,
+            15.0
+          ],
+          "texture": "#knob"
+        },
+        "up": {
+          "uv": [
+            3.0,
+            0.0,
+            5.0,
+            1.0
+          ],
+          "texture": "#knob"
+        },
+        "north": {
+          "uv": [
+            11.0,
+            12.0,
+            13.0,
+            14.0
+          ],
+          "texture": "#knob"
+        },
+        "south": {
+          "uv": [
+            3.0,
+            12.0,
+            5.0,
+            14.0
+          ],
+          "texture": "#knob"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            12.0,
+            1.0,
+            14.0
+          ],
+          "texture": "#knob"
+        },
+        "east": {
+          "uv": [
+            16.0,
+            12.0,
+            15.0,
+            14.0
+          ],
+          "texture": "#knob"
+        }
+      }
+    },
+    {
+      "name": "oscilloscope.02",
+      "from": [
+        7.0,
+        2.0,
+        -1.0
+      ],
+      "to": [
+        9.0,
+        4.0,
+        0.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            7.0,
+            16.0,
+            9.0,
+            15.0
+          ],
+          "texture": "#knob"
+        },
+        "up": {
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            1.0
+          ],
+          "texture": "#knob"
+        },
+        "north": {
+          "uv": [
+            7.0,
+            12.0,
+            9.0,
+            14.0
+          ],
+          "texture": "#knob"
+        },
+        "south": {
+          "uv": [
+            7.0,
+            12.0,
+            9.0,
+            14.0
+          ],
+          "texture": "#knob"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            12.0,
+            1.0,
+            14.0
+          ],
+          "texture": "#knob"
+        },
+        "east": {
+          "uv": [
+            16.0,
+            12.0,
+            15.0,
+            14.0
+          ],
+          "texture": "#knob"
+        }
+      }
+    },
+    {
+      "name": "oscilloscope.03",
+      "from": [
+        11.0,
+        2.0,
+        -1.0
+      ],
+      "to": [
+        13.0,
+        4.0,
+        0.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            11.0,
+            16.0,
+            13.0,
+            15.0
+          ],
+          "texture": "#knob"
+        },
+        "up": {
+          "uv": [
+            11.0,
+            0.0,
+            13.0,
+            1.0
+          ],
+          "texture": "#knob"
+        },
+        "north": {
+          "uv": [
+            3.0,
+            12.0,
+            5.0,
+            14.0
+          ],
+          "texture": "#knob"
+        },
+        "south": {
+          "uv": [
+            11.0,
+            12.0,
+            13.0,
+            14.0
+          ],
+          "texture": "#knob"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            12.0,
+            1.0,
+            14.0
+          ],
+          "texture": "#knob"
+        },
+        "east": {
+          "uv": [
+            16.0,
+            12.0,
+            15.0,
+            14.0
+          ],
+          "texture": "#knob"
+        }
+      }
+    },
+    {
+      "name": "oscilloscope.04",
+      "from": [
+        6.5,
+        6.0,
+        16.0
+      ],
+      "to": [
+        9.5,
+        9.0,
+        17.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            6.5,
+            0.0,
+            9.5,
+            1.0
+          ],
+          "texture": "#plus"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            16.0,
+            9.5,
+            15.0
+          ],
+          "texture": "#plus"
+        },
+        "north": {
+          "uv": [
+            6.5,
+            7.0,
+            9.5,
+            10.0
+          ],
+          "texture": "#plus"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            7.0,
+            9.5,
+            10.0
+          ],
+          "texture": "#plus"
+        },
+        "west": {
+          "uv": [
+            16.0,
+            7.0,
+            15.0,
+            10.0
+          ],
+          "texture": "#plus"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            7.0,
+            1.0,
+            10.0
+          ],
+          "texture": "#plus"
+        }
+      }
+    }
+  ],
+  "parent": "minecraft:block/block"
+}

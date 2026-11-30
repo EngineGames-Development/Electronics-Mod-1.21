@@ -1,0 +1,315 @@
+{
+  "credit": "Built in Blender with tools/blender/build_models.py",
+  "ambientocclusion": false,
+  "textures": {
+    "body": "electronicsmod:block/black_plastic",
+    "band": "electronicsmod:block/silver_band",
+    "lead": "electronicsmod:block/lead",
+    "particle": "electronicsmod:block/black_plastic"
+  },
+  "elements": [
+    {
+      "name": "diode.00",
+      "from": [
+        7.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        9.0,
+        1.0,
+        16.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "north": {
+          "uv": [
+            7.0,
+            15.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "south": {
+          "uv": [
+            7.0,
+            15.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            15.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            15.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#lead"
+        }
+      }
+    },
+    {
+      "name": "diode.01",
+      "from": [
+        6.0,
+        0.0,
+        5.0
+      ],
+      "to": [
+        10.0,
+        3.0,
+        11.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            6.0,
+            5.0,
+            10.0,
+            11.0
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            6.0,
+            5.0,
+            10.0,
+            11.0
+          ],
+          "texture": "#body"
+        },
+        "north": {
+          "uv": [
+            6.0,
+            13.0,
+            10.0,
+            16.0
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            6.0,
+            13.0,
+            10.0,
+            16.0
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            5.0,
+            13.0,
+            11.0,
+            16.0
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            5.0,
+            13.0,
+            11.0,
+            16.0
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "diode.02",
+      "from": [
+        5.8,
+        0.0,
+        9.0
+      ],
+      "to": [
+        10.2,
+        3.2,
+        10.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5.8,
+            6.0,
+            10.2,
+            7.0
+          ],
+          "texture": "#band"
+        },
+        "up": {
+          "uv": [
+            5.8,
+            9.0,
+            10.2,
+            10.0
+          ],
+          "texture": "#band"
+        },
+        "north": {
+          "uv": [
+            5.8,
+            12.8,
+            10.2,
+            16.0
+          ],
+          "texture": "#band"
+        },
+        "south": {
+          "uv": [
+            5.8,
+            12.8,
+            10.2,
+            16.0
+          ],
+          "texture": "#band"
+        },
+        "west": {
+          "uv": [
+            9.0,
+            12.8,
+            10.0,
+            16.0
+          ],
+          "texture": "#band"
+        },
+        "east": {
+          "uv": [
+            6.0,
+            12.8,
+            7.0,
+            16.0
+          ],
+          "texture": "#band"
+        }
+      }
+    }
+  ],
+  "parent": "minecraft:block/block",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        -3
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        2
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    }
+  }
+}

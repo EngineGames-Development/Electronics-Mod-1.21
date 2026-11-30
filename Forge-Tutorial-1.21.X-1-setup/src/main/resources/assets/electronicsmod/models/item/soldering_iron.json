@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "electronicsmod:item/soldering_iron"
+  }
+}

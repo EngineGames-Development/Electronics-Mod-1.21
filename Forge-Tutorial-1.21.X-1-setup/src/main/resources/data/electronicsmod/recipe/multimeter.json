@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " L ",
+    "YPY",
+    "W W"
+  ],
+  "key": {
+    "L": {
+      "item": "electronicsmod:lcd_display"
+    },
+    "Y": {
+      "item": "minecraft:yellow_dye"
+    },
+    "P": {
+      "item": "electronicsmod:pcb"
+    },
+    "W": {
+      "item": "electronicsmod:copper_wire"
+    }
+  },
+  "result": {
+    "id": "electronicsmod:multimeter",
+    "count": 1
+  }
+}

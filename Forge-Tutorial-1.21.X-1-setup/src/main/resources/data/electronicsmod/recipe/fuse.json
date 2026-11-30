@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WGW",
+    " N "
+  ],
+  "key": {
+    "W": {
+      "item": "electronicsmod:copper_wire"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "N": {
+      "item": "electronicsmod:tin_nugget"
+    }
+  },
+  "result": {
+    "id": "electronicsmod:fuse",
+    "count": 2
+  }
+}

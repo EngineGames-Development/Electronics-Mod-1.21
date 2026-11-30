@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "electronicsmod:block/soldering_station",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "electronicsmod:block/soldering_station",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "electronicsmod:block/soldering_station",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "electronicsmod:block/soldering_station",
+      "y": 270
+    }
+  }
+}

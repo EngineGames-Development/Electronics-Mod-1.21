@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "electronicsmod:block/electronics_workbench_top",
+    "side": "electronicsmod:block/electronics_workbench_side",
+    "bottom": "electronicsmod:block/electronics_workbench_bottom"
+  }
+}

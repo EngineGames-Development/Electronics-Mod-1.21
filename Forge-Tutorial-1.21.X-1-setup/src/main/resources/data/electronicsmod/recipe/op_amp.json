@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SRS",
+    "WPW"
+  ],
+  "key": {
+    "S": {
+      "item": "electronicsmod:silicon_wafer"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "W": {
+      "item": "electronicsmod:copper_wire"
+    },
+    "P": {
+      "item": "electronicsmod:pcb"
+    }
+  },
+  "result": {
+    "id": "electronicsmod:op_amp",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "electronicsmod:lcd_display"
+    },
+    {
+      "item": "electronicsmod:pcb"
+    },
+    {
+      "item": "electronicsmod:copper_wire"
+    }
+  ],
+  "result": {
+    "id": "electronicsmod:panel_meter",
+    "count": 1
+  }
+}

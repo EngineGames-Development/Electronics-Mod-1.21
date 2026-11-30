@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "PGP"
+  ],
+  "key": {
+    "W": {
+      "item": "electronicsmod:copper_wire"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "G": {
+      "item": "minecraft:green_dye"
+    }
+  },
+  "result": {
+    "id": "electronicsmod:pcb",
+    "count": 3
+  }
+}
