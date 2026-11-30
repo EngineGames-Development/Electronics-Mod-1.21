@@ -18,6 +18,11 @@ public final class Config {
             .comment("Maximum number of blocks in one circuit. Larger circuits are not simulated.")
             .defineInRange("maxCircuitBlocks", 4096, 16, 100_000);
 
+    private static final ForgeConfigSpec.IntValue MAX_NODES = BUILDER
+            .comment("Maximum number of electrical nodes in one circuit. The solver cost grows with the cube of",
+                    "this number, so large values can freeze a server. Larger circuits are not simulated.")
+            .defineInRange("maxCircuitNodes", 256, 8, 2000);
+
     private static final ForgeConfigSpec.DoubleValue BATTERY_CAPACITY = BUILDER
             .comment("Capacity of a 9V battery in mAh.")
             .defineInRange("batteryCapacityMah", 500.0, 1.0, 1_000_000.0);
@@ -37,6 +42,10 @@ public final class Config {
 
     public static int maxCircuitBlocks() {
         return SPEC.isLoaded() ? MAX_BLOCKS.get() : 4096;
+    }
+
+    public static int maxCircuitNodes() {
+        return SPEC.isLoaded() ? MAX_NODES.get() : 256;
     }
 
     /** Battery capacity in Coulomb. */

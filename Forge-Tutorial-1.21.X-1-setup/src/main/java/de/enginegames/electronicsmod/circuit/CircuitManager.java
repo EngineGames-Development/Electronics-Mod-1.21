@@ -211,6 +211,8 @@ public final class CircuitManager {
         }
         c.nodeCount = next;
         c.voltages = new double[next];
+        // the dense solver costs O(n^3): refuse to simulate huge circuits instead of freezing the server
+        if (next > Config.maxCircuitNodes()) c.tooLarge = true;
         return c;
     }
 
