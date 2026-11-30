@@ -3,7 +3,7 @@ plugins {
     id 'idea'
     id 'maven-publish'
     // Exact versions (no ranges / "+") so every build resolves the same, reviewed plugin code.
-    id 'net.minecraftforge.gradle' version '6.0.54'
+    id 'net.minecraftforge.gradle' version '7.0.41'
     // Parchment only publishes -dev-SNAPSHOT builds of this plugin; pinned to the one this project was tested with.
     id 'org.parchmentmc.librarian.forgegradle' version '1.2.0.7-dev-SNAPSHOT'
 }
