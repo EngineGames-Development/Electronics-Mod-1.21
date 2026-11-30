@@ -1,0 +1,430 @@
+{
+  "credit": "Built in Blender with tools/blender/build_models.py",
+  "ambientocclusion": false,
+  "textures": {
+    "front": "electronicsmod:block/power_supply_front",
+    "side": "electronicsmod:block/instrument_side",
+    "top": "electronicsmod:block/instrument_top",
+    "plus": "electronicsmod:block/terminal_plus",
+    "minus": "electronicsmod:block/terminal_minus",
+    "knob": "electronicsmod:block/knob",
+    "particle": "electronicsmod:block/instrument_side"
+  },
+  "elements": [
+    {
+      "name": "power_supply.00",
+      "from": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#top"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#top"
+        },
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#front"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "power_supply.01",
+      "from": [
+        2.5,
+        2.5,
+        -1.5
+      ],
+      "to": [
+        4.5,
+        4.5,
+        0.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            2.5,
+            16.0,
+            4.5,
+            15.0
+          ],
+          "texture": "#plus"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            0.0,
+            4.5,
+            1.0
+          ],
+          "texture": "#plus"
+        },
+        "north": {
+          "uv": [
+            11.5,
+            11.5,
+            13.5,
+            13.5
+          ],
+          "texture": "#plus"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            11.5,
+            4.5,
+            13.5
+          ],
+          "texture": "#plus"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            11.5,
+            1.0,
+            13.5
+          ],
+          "texture": "#plus"
+        },
+        "east": {
+          "uv": [
+            16.0,
+            11.5,
+            15.0,
+            13.5
+          ],
+          "texture": "#plus"
+        }
+      }
+    },
+    {
+      "name": "power_supply.02",
+      "from": [
+        11.5,
+        2.5,
+        -1.5
+      ],
+      "to": [
+        13.5,
+        4.5,
+        0.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            11.5,
+            16.0,
+            13.5,
+            15.0
+          ],
+          "texture": "#minus"
+        },
+        "up": {
+          "uv": [
+            11.5,
+            0.0,
+            13.5,
+            1.0
+          ],
+          "texture": "#minus"
+        },
+        "north": {
+          "uv": [
+            2.5,
+            11.5,
+            4.5,
+            13.5
+          ],
+          "texture": "#minus"
+        },
+        "south": {
+          "uv": [
+            11.5,
+            11.5,
+            13.5,
+            13.5
+          ],
+          "texture": "#minus"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            11.5,
+            1.0,
+            13.5
+          ],
+          "texture": "#minus"
+        },
+        "east": {
+          "uv": [
+            16.0,
+            11.5,
+            15.0,
+            13.5
+          ],
+          "texture": "#minus"
+        }
+      }
+    },
+    {
+      "name": "power_supply.03",
+      "from": [
+        7.0,
+        4.5,
+        -1.0
+      ],
+      "to": [
+        9.0,
+        6.5,
+        0.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            7.0,
+            16.0,
+            9.0,
+            15.0
+          ],
+          "texture": "#knob"
+        },
+        "up": {
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            1.0
+          ],
+          "texture": "#knob"
+        },
+        "north": {
+          "uv": [
+            7.0,
+            9.5,
+            9.0,
+            11.5
+          ],
+          "texture": "#knob"
+        },
+        "south": {
+          "uv": [
+            7.0,
+            9.5,
+            9.0,
+            11.5
+          ],
+          "texture": "#knob"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            9.5,
+            1.0,
+            11.5
+          ],
+          "texture": "#knob"
+        },
+        "east": {
+          "uv": [
+            16.0,
+            9.5,
+            15.0,
+            11.5
+          ],
+          "texture": "#knob"
+        }
+      }
+    },
+    {
+      "name": "power_supply.04",
+      "from": [
+        -1.0,
+        6.0,
+        6.0
+      ],
+      "to": [
+        0.0,
+        9.0,
+        9.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0.0,
+            7.0,
+            1.0,
+            10.0
+          ],
+          "texture": "#plus"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            6.0,
+            1.0,
+            9.0
+          ],
+          "texture": "#plus"
+        },
+        "north": {
+          "uv": [
+            16.0,
+            7.0,
+            15.0,
+            10.0
+          ],
+          "texture": "#plus"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            7.0,
+            1.0,
+            10.0
+          ],
+          "texture": "#plus"
+        },
+        "west": {
+          "uv": [
+            6.0,
+            7.0,
+            9.0,
+            10.0
+          ],
+          "texture": "#plus"
+        },
+        "east": {
+          "uv": [
+            7.0,
+            7.0,
+            10.0,
+            10.0
+          ],
+          "texture": "#plus"
+        }
+      }
+    },
+    {
+      "name": "power_supply.05",
+      "from": [
+        16.0,
+        6.0,
+        6.0
+      ],
+      "to": [
+        17.0,
+        9.0,
+        9.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            16.0,
+            7.0,
+            15.0,
+            10.0
+          ],
+          "texture": "#minus"
+        },
+        "up": {
+          "uv": [
+            16.0,
+            6.0,
+            15.0,
+            9.0
+          ],
+          "texture": "#minus"
+        },
+        "north": {
+          "uv": [
+            0.0,
+            7.0,
+            1.0,
+            10.0
+          ],
+          "texture": "#minus"
+        },
+        "south": {
+          "uv": [
+            16.0,
+            7.0,
+            15.0,
+            10.0
+          ],
+          "texture": "#minus"
+        },
+        "west": {
+          "uv": [
+            6.0,
+            7.0,
+            9.0,
+            10.0
+          ],
+          "texture": "#minus"
+        },
+        "east": {
+          "uv": [
+            7.0,
+            7.0,
+            10.0,
+            10.0
+          ],
+          "texture": "#minus"
+        }
+      }
+    }
+  ],
+  "parent": "minecraft:block/block"
+}

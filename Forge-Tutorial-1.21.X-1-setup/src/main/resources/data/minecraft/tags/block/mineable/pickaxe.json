@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "electronicsmod:tin_ore",
+    "electronicsmod:deepslate_tin_ore",
+    "electronicsmod:tin_block",
+    "electronicsmod:power_supply",
+    "electronicsmod:function_generator",
+    "electronicsmod:oscilloscope",
+    "electronicsmod:soldering_station"
+  ]
+}

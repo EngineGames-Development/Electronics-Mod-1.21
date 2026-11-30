@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PLP",
+    "ITI"
+  ],
+  "key": {
+    "P": {
+      "item": "electronicsmod:pcb"
+    },
+    "L": {
+      "item": "electronicsmod:lcd_display"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "T": {
+      "item": "minecraft:crafting_table"
+    }
+  },
+  "result": {
+    "id": "electronicsmod:electronics_workbench",
+    "count": 1
+  }
+}

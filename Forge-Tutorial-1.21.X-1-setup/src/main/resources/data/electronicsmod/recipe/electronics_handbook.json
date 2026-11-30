@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "electronicsmod:copper_wire"
+    }
+  ],
+  "result": {
+    "id": "minecraft:written_book",
+    "count": 1,
+    "components": {
+      "minecraft:written_book_content": {
+        "title": "Electronics Handbook",
+        "author": "EngineGames",
+        "pages": [
+          "{\"translate\": \"book.electronicsmod.page1\"}",
+          "{\"translate\": \"book.electronicsmod.page2\"}",
+          "{\"translate\": \"book.electronicsmod.page3\"}",
+          "{\"translate\": \"book.electronicsmod.page4\"}",
+          "{\"translate\": \"book.electronicsmod.page5\"}",
+          "{\"translate\": \"book.electronicsmod.page6\"}",
+          "{\"translate\": \"book.electronicsmod.page7\"}",
+          "{\"translate\": \"book.electronicsmod.page8\"}",
+          "{\"translate\": \"book.electronicsmod.page9\"}",
+          "{\"translate\": \"book.electronicsmod.page10\"}",
+          "{\"translate\": \"book.electronicsmod.page11\"}",
+          "{\"translate\": \"book.electronicsmod.page12\"}"
+        ]
+      }
+    }
+  }
+}

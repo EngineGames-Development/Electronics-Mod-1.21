@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "electronicsmod:blocks/copper_wire",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "electronicsmod:copper_wire"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

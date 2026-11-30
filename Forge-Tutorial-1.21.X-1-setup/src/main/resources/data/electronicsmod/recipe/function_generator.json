@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ILI",
+    "PCP",
+    "IWI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "L": {
+      "item": "electronicsmod:lcd_display"
+    },
+    "P": {
+      "item": "electronicsmod:pcb"
+    },
+    "C": {
+      "item": "minecraft:clock"
+    },
+    "W": {
+      "item": "electronicsmod:copper_wire"
+    }
+  },
+  "result": {
+    "id": "electronicsmod:function_generator",
+    "count": 1
+  }
+}

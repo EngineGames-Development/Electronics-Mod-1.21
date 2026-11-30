@@ -82,6 +82,10 @@ minecraft {
         client {
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             property 'forge.enabledGameTestNamespaces', mod_id
+            // Optional: MC_QUICKPLAY=<world folder> starts the client directly into that world
+            if (System.getenv('MC_QUICKPLAY')) {
+                args '--quickPlaySingleplayer', System.getenv('MC_QUICKPLAY')
+            }
         }
 
         server {

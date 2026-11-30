@@ -1,0 +1,919 @@
+{
+  "credit": "Built in Blender with tools/blender/build_models.py",
+  "ambientocclusion": false,
+  "textures": {
+    "body": "electronicsmod:block/black_plastic",
+    "top": "electronicsmod:block/chip_top",
+    "lead": "electronicsmod:block/lead",
+    "steel": "electronicsmod:block/steel",
+    "particle": "electronicsmod:block/black_plastic"
+  },
+  "elements": [
+    {
+      "name": "op_amp.00",
+      "from": [
+        7.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        9.0,
+        1.0,
+        4.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            4.0
+          ],
+          "texture": "#lead"
+        },
+        "north": {
+          "uv": [
+            7.0,
+            15.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "south": {
+          "uv": [
+            7.0,
+            15.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            15.0,
+            4.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "east": {
+          "uv": [
+            12.0,
+            15.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#lead"
+        }
+      }
+    },
+    {
+      "name": "op_amp.01",
+      "from": [
+        0.0,
+        0.0,
+        7.0
+      ],
+      "to": [
+        4.0,
+        1.0,
+        9.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.0,
+            7.0,
+            4.0,
+            9.0
+          ],
+          "texture": "#lead"
+        },
+        "north": {
+          "uv": [
+            12.0,
+            15.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            15.0,
+            4.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "west": {
+          "uv": [
+            7.0,
+            15.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "east": {
+          "uv": [
+            7.0,
+            15.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        }
+      }
+    },
+    {
+      "name": "op_amp.02",
+      "from": [
+        7.0,
+        0.0,
+        12.0
+      ],
+      "to": [
+        9.0,
+        1.0,
+        16.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            7.0,
+            12.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "north": {
+          "uv": [
+            7.0,
+            15.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "south": {
+          "uv": [
+            7.0,
+            15.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "west": {
+          "uv": [
+            12.0,
+            15.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            15.0,
+            4.0,
+            16.0
+          ],
+          "texture": "#lead"
+        }
+      }
+    },
+    {
+      "name": "op_amp.03",
+      "from": [
+        4.5,
+        0.5,
+        4.0
+      ],
+      "to": [
+        11.5,
+        3.0,
+        12.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            4.5,
+            4.0,
+            11.5,
+            12.0
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            4.0,
+            11.5,
+            12.0
+          ],
+          "texture": "#top"
+        },
+        "north": {
+          "uv": [
+            4.5,
+            13.0,
+            11.5,
+            15.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            13.0,
+            11.5,
+            15.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            4.0,
+            13.0,
+            12.0,
+            15.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            4.0,
+            13.0,
+            12.0,
+            15.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "op_amp.04",
+      "from": [
+        3.5,
+        0.0,
+        5.0
+      ],
+      "to": [
+        4.5,
+        2.0,
+        6.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            3.5,
+            10.0,
+            4.5,
+            11.0
+          ],
+          "texture": "#steel"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            5.0,
+            4.5,
+            6.0
+          ],
+          "texture": "#steel"
+        },
+        "north": {
+          "uv": [
+            11.5,
+            14.0,
+            12.5,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            14.0,
+            4.5,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "west": {
+          "uv": [
+            5.0,
+            14.0,
+            6.0,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "east": {
+          "uv": [
+            10.0,
+            14.0,
+            11.0,
+            16.0
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "op_amp.05",
+      "from": [
+        11.5,
+        0.0,
+        5.0
+      ],
+      "to": [
+        12.5,
+        2.0,
+        6.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            11.5,
+            10.0,
+            12.5,
+            11.0
+          ],
+          "texture": "#steel"
+        },
+        "up": {
+          "uv": [
+            11.5,
+            5.0,
+            12.5,
+            6.0
+          ],
+          "texture": "#steel"
+        },
+        "north": {
+          "uv": [
+            3.5,
+            14.0,
+            4.5,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "south": {
+          "uv": [
+            11.5,
+            14.0,
+            12.5,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "west": {
+          "uv": [
+            5.0,
+            14.0,
+            6.0,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "east": {
+          "uv": [
+            10.0,
+            14.0,
+            11.0,
+            16.0
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "op_amp.06",
+      "from": [
+        3.5,
+        0.0,
+        7.0
+      ],
+      "to": [
+        4.5,
+        2.0,
+        8.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            3.5,
+            8.0,
+            4.5,
+            9.0
+          ],
+          "texture": "#steel"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            7.0,
+            4.5,
+            8.0
+          ],
+          "texture": "#steel"
+        },
+        "north": {
+          "uv": [
+            11.5,
+            14.0,
+            12.5,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            14.0,
+            4.5,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "west": {
+          "uv": [
+            7.0,
+            14.0,
+            8.0,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "east": {
+          "uv": [
+            8.0,
+            14.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "op_amp.07",
+      "from": [
+        11.5,
+        0.0,
+        7.0
+      ],
+      "to": [
+        12.5,
+        2.0,
+        8.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            11.5,
+            8.0,
+            12.5,
+            9.0
+          ],
+          "texture": "#steel"
+        },
+        "up": {
+          "uv": [
+            11.5,
+            7.0,
+            12.5,
+            8.0
+          ],
+          "texture": "#steel"
+        },
+        "north": {
+          "uv": [
+            3.5,
+            14.0,
+            4.5,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "south": {
+          "uv": [
+            11.5,
+            14.0,
+            12.5,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "west": {
+          "uv": [
+            7.0,
+            14.0,
+            8.0,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "east": {
+          "uv": [
+            8.0,
+            14.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "op_amp.08",
+      "from": [
+        3.5,
+        0.0,
+        9.0
+      ],
+      "to": [
+        4.5,
+        2.0,
+        10.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            3.5,
+            6.0,
+            4.5,
+            7.0
+          ],
+          "texture": "#steel"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            9.0,
+            4.5,
+            10.0
+          ],
+          "texture": "#steel"
+        },
+        "north": {
+          "uv": [
+            11.5,
+            14.0,
+            12.5,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            14.0,
+            4.5,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "west": {
+          "uv": [
+            9.0,
+            14.0,
+            10.0,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "east": {
+          "uv": [
+            6.0,
+            14.0,
+            7.0,
+            16.0
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "op_amp.09",
+      "from": [
+        11.5,
+        0.0,
+        9.0
+      ],
+      "to": [
+        12.5,
+        2.0,
+        10.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            11.5,
+            6.0,
+            12.5,
+            7.0
+          ],
+          "texture": "#steel"
+        },
+        "up": {
+          "uv": [
+            11.5,
+            9.0,
+            12.5,
+            10.0
+          ],
+          "texture": "#steel"
+        },
+        "north": {
+          "uv": [
+            3.5,
+            14.0,
+            4.5,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "south": {
+          "uv": [
+            11.5,
+            14.0,
+            12.5,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "west": {
+          "uv": [
+            9.0,
+            14.0,
+            10.0,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "east": {
+          "uv": [
+            6.0,
+            14.0,
+            7.0,
+            16.0
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "op_amp.10",
+      "from": [
+        3.5,
+        0.0,
+        11.0
+      ],
+      "to": [
+        4.5,
+        2.0,
+        12.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            3.5,
+            4.0,
+            4.5,
+            5.0
+          ],
+          "texture": "#steel"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            11.0,
+            4.5,
+            12.0
+          ],
+          "texture": "#steel"
+        },
+        "north": {
+          "uv": [
+            11.5,
+            14.0,
+            12.5,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            14.0,
+            4.5,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "west": {
+          "uv": [
+            11.0,
+            14.0,
+            12.0,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "east": {
+          "uv": [
+            4.0,
+            14.0,
+            5.0,
+            16.0
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "op_amp.11",
+      "from": [
+        11.5,
+        0.0,
+        11.0
+      ],
+      "to": [
+        12.5,
+        2.0,
+        12.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            11.5,
+            4.0,
+            12.5,
+            5.0
+          ],
+          "texture": "#steel"
+        },
+        "up": {
+          "uv": [
+            11.5,
+            11.0,
+            12.5,
+            12.0
+          ],
+          "texture": "#steel"
+        },
+        "north": {
+          "uv": [
+            3.5,
+            14.0,
+            4.5,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "south": {
+          "uv": [
+            11.5,
+            14.0,
+            12.5,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "west": {
+          "uv": [
+            11.0,
+            14.0,
+            12.0,
+            16.0
+          ],
+          "texture": "#steel"
+        },
+        "east": {
+          "uv": [
+            4.0,
+            14.0,
+            5.0,
+            16.0
+          ],
+          "texture": "#steel"
+        }
+      }
+    }
+  ],
+  "parent": "minecraft:block/block",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        -3
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        2
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "electronicsmod:silicon"
+    },
+    {
+      "item": "electronicsmod:silicon"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "result": {
+    "id": "electronicsmod:silicon_wafer",
+    "count": 3
+  }
+}

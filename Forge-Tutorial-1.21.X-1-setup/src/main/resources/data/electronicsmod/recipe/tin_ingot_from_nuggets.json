@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "NNN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "item": "electronicsmod:tin_nugget"
+    }
+  },
+  "result": {
+    "id": "electronicsmod:tin_ingot",
+    "count": 1
+  }
+}

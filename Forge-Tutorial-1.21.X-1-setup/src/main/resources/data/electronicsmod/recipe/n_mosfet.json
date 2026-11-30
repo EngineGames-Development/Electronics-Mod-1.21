@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "WRW"
+  ],
+  "key": {
+    "S": {
+      "item": "electronicsmod:silicon_wafer"
+    },
+    "W": {
+      "item": "electronicsmod:copper_wire"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "electronicsmod:n_mosfet",
+    "count": 2
+  }
+}

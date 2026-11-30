@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "electronicsmod:blocks/electronics_workbench",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "electronicsmod:electronics_workbench"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

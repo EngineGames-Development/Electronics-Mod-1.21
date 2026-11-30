@@ -1,0 +1,6 @@
+{
+  "parent": "electronicsmod:block/lamp_base",
+  "textures": {
+    "glass": "electronicsmod:block/lamp_glass_on"
+  }
+}

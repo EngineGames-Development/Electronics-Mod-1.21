@@ -1,0 +1,313 @@
+{
+  "credit": "Built in Blender with tools/blender/build_models.py",
+  "ambientocclusion": false,
+  "textures": {
+    "burnt": "electronicsmod:block/burnt",
+    "particle": "electronicsmod:block/burnt"
+  },
+  "elements": [
+    {
+      "name": "burnt_component.00",
+      "from": [
+        3.0,
+        0.0,
+        3.0
+      ],
+      "to": [
+        13.0,
+        2.5,
+        13.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            3.0,
+            3.0,
+            13.0,
+            13.0
+          ],
+          "texture": "#burnt"
+        },
+        "up": {
+          "uv": [
+            3.0,
+            3.0,
+            13.0,
+            13.0
+          ],
+          "texture": "#burnt"
+        },
+        "north": {
+          "uv": [
+            3.0,
+            13.5,
+            13.0,
+            16.0
+          ],
+          "texture": "#burnt"
+        },
+        "south": {
+          "uv": [
+            3.0,
+            13.5,
+            13.0,
+            16.0
+          ],
+          "texture": "#burnt"
+        },
+        "west": {
+          "uv": [
+            3.0,
+            13.5,
+            13.0,
+            16.0
+          ],
+          "texture": "#burnt"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            13.5,
+            13.0,
+            16.0
+          ],
+          "texture": "#burnt"
+        }
+      }
+    },
+    {
+      "name": "burnt_component.01",
+      "from": [
+        5.0,
+        2.5,
+        5.0
+      ],
+      "to": [
+        11.0,
+        4.0,
+        10.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5.0,
+            6.0,
+            11.0,
+            11.0
+          ],
+          "texture": "#burnt"
+        },
+        "up": {
+          "uv": [
+            5.0,
+            5.0,
+            11.0,
+            10.0
+          ],
+          "texture": "#burnt"
+        },
+        "north": {
+          "uv": [
+            5.0,
+            12.0,
+            11.0,
+            13.5
+          ],
+          "texture": "#burnt"
+        },
+        "south": {
+          "uv": [
+            5.0,
+            12.0,
+            11.0,
+            13.5
+          ],
+          "texture": "#burnt"
+        },
+        "west": {
+          "uv": [
+            5.0,
+            12.0,
+            10.0,
+            13.5
+          ],
+          "texture": "#burnt"
+        },
+        "east": {
+          "uv": [
+            6.0,
+            12.0,
+            11.0,
+            13.5
+          ],
+          "texture": "#burnt"
+        }
+      }
+    },
+    {
+      "name": "burnt_component.02",
+      "from": [
+        7.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        9.0,
+        0.5,
+        16.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#burnt"
+        },
+        "north": {
+          "uv": [
+            7.0,
+            15.5,
+            9.0,
+            16.0
+          ],
+          "texture": "#burnt"
+        },
+        "south": {
+          "uv": [
+            7.0,
+            15.5,
+            9.0,
+            16.0
+          ],
+          "texture": "#burnt"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            15.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#burnt"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            15.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#burnt"
+        }
+      }
+    }
+  ],
+  "parent": "minecraft:block/block",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        -3
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        2
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    }
+  }
+}

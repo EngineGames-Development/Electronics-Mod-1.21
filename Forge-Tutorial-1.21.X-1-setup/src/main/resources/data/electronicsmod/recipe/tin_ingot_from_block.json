@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "electronicsmod:tin_block"
+    }
+  ],
+  "result": {
+    "id": "electronicsmod:tin_ingot",
+    "count": 9
+  }
+}

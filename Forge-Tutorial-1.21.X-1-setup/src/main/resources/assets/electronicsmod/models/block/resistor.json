@@ -1,0 +1,541 @@
+{
+  "credit": "Built in Blender with tools/blender/build_models.py",
+  "ambientocclusion": false,
+  "textures": {
+    "body": "electronicsmod:block/resistor_body",
+    "band": "electronicsmod:block/band",
+    "gold": "electronicsmod:block/gold_band",
+    "lead": "electronicsmod:block/lead",
+    "particle": "electronicsmod:block/resistor_body"
+  },
+  "elements": [
+    {
+      "name": "resistor.00",
+      "from": [
+        7.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        9.0,
+        1.0,
+        16.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "north": {
+          "uv": [
+            7.0,
+            15.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "south": {
+          "uv": [
+            7.0,
+            15.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            15.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            15.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#lead"
+        }
+      }
+    },
+    {
+      "name": "resistor.01",
+      "from": [
+        5.5,
+        0.0,
+        4.0
+      ],
+      "to": [
+        10.5,
+        4.0,
+        12.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5.5,
+            4.0,
+            10.5,
+            12.0
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            4.0,
+            10.5,
+            12.0
+          ],
+          "texture": "#body"
+        },
+        "north": {
+          "uv": [
+            5.5,
+            12.0,
+            10.5,
+            16.0
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            12.0,
+            10.5,
+            16.0
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            4.0,
+            12.0,
+            12.0,
+            16.0
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            4.0,
+            12.0,
+            12.0,
+            16.0
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "resistor.02",
+      "from": [
+        5.3,
+        0.0,
+        5.0
+      ],
+      "to": [
+        10.7,
+        4.2,
+        6.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5.3,
+            10.0,
+            10.7,
+            11.0
+          ],
+          "texture": "#band",
+          "tintindex": 1
+        },
+        "up": {
+          "uv": [
+            5.3,
+            5.0,
+            10.7,
+            6.0
+          ],
+          "texture": "#band",
+          "tintindex": 1
+        },
+        "north": {
+          "uv": [
+            5.3,
+            11.8,
+            10.7,
+            16.0
+          ],
+          "texture": "#band",
+          "tintindex": 1
+        },
+        "south": {
+          "uv": [
+            5.3,
+            11.8,
+            10.7,
+            16.0
+          ],
+          "texture": "#band",
+          "tintindex": 1
+        },
+        "west": {
+          "uv": [
+            5.0,
+            11.8,
+            6.0,
+            16.0
+          ],
+          "texture": "#band",
+          "tintindex": 1
+        },
+        "east": {
+          "uv": [
+            10.0,
+            11.8,
+            11.0,
+            16.0
+          ],
+          "texture": "#band",
+          "tintindex": 1
+        }
+      }
+    },
+    {
+      "name": "resistor.03",
+      "from": [
+        5.3,
+        0.0,
+        6.7
+      ],
+      "to": [
+        10.7,
+        4.2,
+        7.7
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5.3,
+            8.3,
+            10.7,
+            9.3
+          ],
+          "texture": "#band",
+          "tintindex": 2
+        },
+        "up": {
+          "uv": [
+            5.3,
+            6.7,
+            10.7,
+            7.7
+          ],
+          "texture": "#band",
+          "tintindex": 2
+        },
+        "north": {
+          "uv": [
+            5.3,
+            11.8,
+            10.7,
+            16.0
+          ],
+          "texture": "#band",
+          "tintindex": 2
+        },
+        "south": {
+          "uv": [
+            5.3,
+            11.8,
+            10.7,
+            16.0
+          ],
+          "texture": "#band",
+          "tintindex": 2
+        },
+        "west": {
+          "uv": [
+            6.7,
+            11.8,
+            7.7,
+            16.0
+          ],
+          "texture": "#band",
+          "tintindex": 2
+        },
+        "east": {
+          "uv": [
+            8.3,
+            11.8,
+            9.3,
+            16.0
+          ],
+          "texture": "#band",
+          "tintindex": 2
+        }
+      }
+    },
+    {
+      "name": "resistor.04",
+      "from": [
+        5.3,
+        0.0,
+        8.4
+      ],
+      "to": [
+        10.7,
+        4.2,
+        9.4
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5.3,
+            6.6,
+            10.7,
+            7.6
+          ],
+          "texture": "#band",
+          "tintindex": 3
+        },
+        "up": {
+          "uv": [
+            5.3,
+            8.4,
+            10.7,
+            9.4
+          ],
+          "texture": "#band",
+          "tintindex": 3
+        },
+        "north": {
+          "uv": [
+            5.3,
+            11.8,
+            10.7,
+            16.0
+          ],
+          "texture": "#band",
+          "tintindex": 3
+        },
+        "south": {
+          "uv": [
+            5.3,
+            11.8,
+            10.7,
+            16.0
+          ],
+          "texture": "#band",
+          "tintindex": 3
+        },
+        "west": {
+          "uv": [
+            8.4,
+            11.8,
+            9.4,
+            16.0
+          ],
+          "texture": "#band",
+          "tintindex": 3
+        },
+        "east": {
+          "uv": [
+            6.6,
+            11.8,
+            7.6,
+            16.0
+          ],
+          "texture": "#band",
+          "tintindex": 3
+        }
+      }
+    },
+    {
+      "name": "resistor.05",
+      "from": [
+        5.3,
+        0.0,
+        10.2
+      ],
+      "to": [
+        10.7,
+        4.2,
+        11.2
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5.3,
+            4.8,
+            10.7,
+            5.8
+          ],
+          "texture": "#gold"
+        },
+        "up": {
+          "uv": [
+            5.3,
+            10.2,
+            10.7,
+            11.2
+          ],
+          "texture": "#gold"
+        },
+        "north": {
+          "uv": [
+            5.3,
+            11.8,
+            10.7,
+            16.0
+          ],
+          "texture": "#gold"
+        },
+        "south": {
+          "uv": [
+            5.3,
+            11.8,
+            10.7,
+            16.0
+          ],
+          "texture": "#gold"
+        },
+        "west": {
+          "uv": [
+            10.2,
+            11.8,
+            11.2,
+            16.0
+          ],
+          "texture": "#gold"
+        },
+        "east": {
+          "uv": [
+            4.8,
+            11.8,
+            5.8,
+            16.0
+          ],
+          "texture": "#gold"
+        }
+      }
+    }
+  ],
+  "parent": "minecraft:block/block",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        -3
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        2
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    }
+  }
+}

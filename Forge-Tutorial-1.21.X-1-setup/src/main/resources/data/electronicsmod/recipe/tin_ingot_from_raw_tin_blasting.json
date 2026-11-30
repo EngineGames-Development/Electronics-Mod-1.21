@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "electronicsmod:raw_tin"
+  },
+  "result": {
+    "id": "electronicsmod:tin_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

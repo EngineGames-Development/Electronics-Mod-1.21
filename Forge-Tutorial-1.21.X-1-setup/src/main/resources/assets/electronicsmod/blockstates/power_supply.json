@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "electronicsmod:block/power_supply",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "electronicsmod:block/power_supply",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "electronicsmod:block/power_supply",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "electronicsmod:block/power_supply",
+      "y": 270
+    }
+  }
+}

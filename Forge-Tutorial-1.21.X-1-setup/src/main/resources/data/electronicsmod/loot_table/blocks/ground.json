@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "electronicsmod:blocks/ground",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "electronicsmod:ground"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

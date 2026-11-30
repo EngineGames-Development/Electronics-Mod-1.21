@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ILI",
+    "POP",
+    "IWI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "L": {
+      "item": "electronicsmod:lcd_display"
+    },
+    "P": {
+      "item": "electronicsmod:pcb"
+    },
+    "O": {
+      "item": "minecraft:observer"
+    },
+    "W": {
+      "item": "electronicsmod:copper_wire"
+    }
+  },
+  "result": {
+    "id": "electronicsmod:oscilloscope",
+    "count": 1
+  }
+}
