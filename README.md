@@ -13,6 +13,10 @@ und Sättigung verhalten sich wie in echt. Wer zu viel Strom durch ein Bauteil j
 |---|---|
 | ![Schaltungen](docs/screenshots/circuits.png) | ![Oszilloskop](docs/screenshots/oscilloscope.png) |
 
+Neue Bauteile (Zener, Spule, PNP, P-MOSFET, 7805, LDR, Taster, Logikgatter):
+
+![Neue Bauteile](docs/screenshots/new_parts.png)
+
 Alle 3D-Modelle wurden in Blender gebaut (`tools/blender/electronics_models.blend`):
 
 ![Blender-Modelle](docs/screenshots/blender_models.png)
@@ -20,8 +24,10 @@ Alle 3D-Modelle wurden in Blender gebaut (`tools/blender/electronics_models.blen
 ## Spielen
 
 1. Mod bauen: `cd Forge-Tutorial-1.21.X-1-setup && ./gradlew build`
-2. Die Datei `build/libs/electronicsmod-0.0.1.jar` in den `mods`-Ordner einer **Forge 1.21 (51.0.32+)**-Installation kopieren.
+2. Die Datei `build/libs/electronicsmod-0.2.0.jar` in den `mods`-Ordner einer **Forge 1.21 (51.0.32+)**-Installation kopieren.
 3. Oder direkt aus der Entwicklungsumgebung starten: `./gradlew runClient`
+
+Fertige JARs baut auch die GitHub-CI bei jedem Push (Artefakt `electronicsmod-jar`).
 
 Im Spiel gibt es den Kreativ-Tab **Elektronik**. Mit *Buch + Kupferdraht* craftest du das **Elektronik-Handbuch** (12 Seiten Anleitung im Spiel).
 
@@ -49,6 +55,14 @@ Im Spiel gibt es den Kreativ-Tab **Elektronik**. Mit *Buch + Kupferdraht* crafte
 | Einbau-Messgerät | vorne +, hinten − | zeigt V oder A direkt auf dem Block |
 | Redstone → Spannung | alle Seiten | 1 V pro Redstone-Stufe |
 | Spannung → Redstone | alle Seiten | 1 Redstone-Stufe pro Volt |
+| Zener-Diode (2,7 – 15 V) | vorne Anode, hinten Kathode | Durchbruch in Sperrrichtung, Spannungsbegrenzer |
+| Spule (1 mH – 10 H) | vorne / hinten | Strom ändert sich langsam (U = L · dI/dt) |
+| PNP-Transistor | vorne C, links B, hinten E | Spiegelbild des NPN, schaltet die Plus-Seite |
+| P-Kanal-MOSFET | vorne D, links G, hinten S | leitet bei Ugs < −2 V |
+| Spannungsregler 7805 | hinten Eingang, links Masse, vorne Ausgang | 5 V aus 7–30 V, Dropout, max. 1,5 A |
+| Fotowiderstand (LDR) | vorne / hinten | 1 MΩ dunkel bis 1 kΩ hell |
+| Taster | vorne / hinten | schließt beim Drücken für 1 s |
+| Logikgatter NOT/AND/OR/NAND/NOR/XOR | links A, hinten B, vorne Ausgang | 5-V-Logik mit Gatterlaufzeit, brauchen Masse |
 | Labornetzteil | rechts +, links − (von vorne) | 0 – 30 V, Überstromschutz 5 A, Display |
 | Funktionsgenerator | rechts +, links − | Rechteck/Sinus/Dreieck/Säge, 0,1 – 5 Hz |
 | Oszilloskop | alle Seiten außer vorne | Kurvenanzeige mit einstellbarer Zeit- und V-Basis |
@@ -105,3 +119,13 @@ Tests:
 ./gradlew test               # Simulator-Unit-Tests (Physik)
 ./gradlew runGameTestServer  # Schaltungen werden in einer echten Welt aufgebaut und geprüft
 ```
+
+## Lizenz, Sicherheit, Mitmachen
+
+- Lizenz: [MIT](LICENSE). Drittanbieter und Hinweise: [NOTICE.md](NOTICE.md)
+- Sicherheitslücken bitte privat melden: [SECURITY.md](SECURITY.md)
+- Mitmachen: [CONTRIBUTING.md](CONTRIBUTING.md), Änderungen: [CHANGELOG.md](CHANGELOG.md)
+
+**NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
+Minecraft ist eine Marke von Mojang AB / Microsoft. Die Mod enthält keinen Code und keine Assets von Minecraft;
+zum Spielen wird eine eigene Kopie von Minecraft: Java Edition benötigt.

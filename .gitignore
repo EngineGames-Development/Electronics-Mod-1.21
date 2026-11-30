@@ -1,0 +1,45 @@
+# --- build output -------------------------------------------------------------
+build/
+out/
+bin/
+.gradle/
+**/run/
+**/run-data/
+**/logs/
+**/crash-reports/
+*.class
+
+# --- IDEs (personal settings, may contain local paths) -----------------------
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.metadata/
+eclipse/
+
+# --- tools ---------------------------------------------------------------------
+__pycache__/
+*.pyc
+*.blend1
+*.blend@
+
+# --- secrets / local environment (never commit these) -------------------------
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+secrets.properties
+local.properties
+gradle-local.properties
+
+# --- OS junk -------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini

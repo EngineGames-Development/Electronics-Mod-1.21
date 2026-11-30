@@ -1,11 +1,10 @@
-<a href="https://www.youtube.com/playlist?list=PLKGarocXCE1GspJBXQEGuhazihZCSSLmK" target="_blank">
-<p align="center">
-<img src="https://kaupenjoe.net/files/General/Minecraft/Modding/Tutorials/forge-tutorial-image-1.jpg" alt="Logo" width="1000"/> 
-</p></a>
+# Electronics Mod – Gradle project
 
-# Forge Modding Tutorials For Minecraft 1.21.X 
-This is the GitHub Repository for Kaupenjoe's Forge Modding Tutorials For Minecraft 1.21.X
+This folder contains the Forge 1.21 Gradle project. Documentation, license and security policy are
+in the repository root: see [../README.md](../README.md).
 
-The Individual Tutorials are seperated into Branches for ease of access. 
-
-Watch the Tutorials here: <a href="https://www.youtube.com/playlist?list=PLKGarocXCE1GspJBXQEGuhazihZCSSLmK" target="_blank">YouTube Playlist</a>
+```bash
+./gradlew build              # build the mod jar (build/libs) and run unit tests
+./gradlew runClient          # start Minecraft with the mod
+./gradlew runGameTestServer  # in-world circuit tests
+```

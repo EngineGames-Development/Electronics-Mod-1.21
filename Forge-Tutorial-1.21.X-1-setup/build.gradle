@@ -2,8 +2,10 @@ plugins {
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
-    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
-    id 'org.parchmentmc.librarian.forgegradle' version '1.+'
+    // Exact versions (no ranges / "+") so every build resolves the same, reviewed plugin code.
+    id 'net.minecraftforge.gradle' version '6.0.54'
+    // Parchment only publishes -dev-SNAPSHOT builds of this plugin; pinned to the one this project was tested with.
+    id 'org.parchmentmc.librarian.forgegradle' version '1.2.0.7-dev-SNAPSHOT'
 }
 
 version = mod_version
@@ -180,6 +182,13 @@ tasks.named('processResources', ProcessResources).configure {
 
 // Example for how to get properties into the manifest for reading at runtime.
 tasks.named('jar', Jar).configure {
+    // Developer tools (showcase world builder, in-world GameTests) are not shipped to players.
+    exclude 'de/enginegames/electronicsmod/dev/**'
+    exclude 'de/enginegames/electronicsmod/gametest/**'
+    exclude 'data/electronicsmod/structure/test_floor.nbt'
+    // License and third-party notices travel with the jar.
+    from(rootProject.file('../LICENSE')) { rename { 'LICENSE_electronicsmod' } }
+    from(rootProject.file('../NOTICE.md')) { rename { 'NOTICE_electronicsmod.md' } }
     manifest {
         attributes([
             'Specification-Title'     : mod_id,

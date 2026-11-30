@@ -1,0 +1,50 @@
+name: Build & Test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+# Least privilege: this workflow only reads the repository.
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: Forge-Tutorial-1.21.X-1-setup
+    steps:
+      # Actions are pinned to commit SHAs (supply-chain hardening); Dependabot keeps them up to date.
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # Verifies that gradle/wrapper/gradle-wrapper.jar is an official Gradle release.
+      - uses: gradle/actions/wrapper-validation@748248ddd2a24f49513d8f472f81c3a07d4d50e1 # v4.4.4
+
+      - uses: gradle/actions/setup-gradle@748248ddd2a24f49513d8f472f81c3a07d4d50e1 # v4.4.4
+
+      - name: Build and unit tests
+        run: ./gradlew build --no-daemon
+
+      - name: In-world GameTests
+        run: ./gradlew runGameTestServer --no-daemon
+
+      - name: Upload mod jar
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: electronicsmod-jar
+          path: Forge-Tutorial-1.21.X-1-setup/build/libs/*.jar
+          if-no-files-found: error
