@@ -54,6 +54,16 @@ public final class StatefulComponentBlock {
             return state.setValue(POWERED, false);
         }
 
+        /** Push buttons release themselves via a scheduled tick. */
+        @Override
+        protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
+            if (state.is(de.enginegames.electronicsmod.registry.ModBlocks.PUSH_BUTTON.get()) && state.getValue(POWERED)) {
+                level.setBlock(pos, state.setValue(POWERED, false), net.minecraft.world.level.block.Block.UPDATE_ALL);
+                level.playSound(null, pos, net.minecraft.sounds.SoundEvents.STONE_BUTTON_CLICK_OFF,
+                        net.minecraft.sounds.SoundSource.BLOCKS, 0.4f, 0.6f);
+            }
+        }
+
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
             super.createBlockStateDefinition(builder);

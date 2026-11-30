@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "electronicsmod:carbon_film"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "electronicsmod:copper_wire"
+    },
+    {
+      "item": "electronicsmod:copper_wire"
+    }
+  ],
+  "result": {
+    "id": "electronicsmod:photoresistor",
+    "count": 2
+  }
+}

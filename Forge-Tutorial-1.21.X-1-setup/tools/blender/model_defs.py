@@ -205,3 +205,50 @@ model("burnt_component", {"burnt": T + "burnt"}, [
     box((5, 2.5, 5), (11, 4, 10), "burnt"),
     box((7, 0, 0), (9, 0.5, 16), "burnt", hide=["down"]),
 ])
+
+# --- components added later --------------------------------------------------------------
+model("zener_diode", {"body": T + "zener_body", "band": T + "black_plastic", "lead": T + "lead"}, leads_two() + [
+    box((6, 0, 5), (10, 3, 11), "body"),
+    box((5.8, 0, 9), (10.2, 3.2, 10), "band"),
+])
+model("inductor", {"core": T + "ferrite", "copper": T + "copper", "lead": T + "lead"}, leads_two() + [
+    box((6.5, 0.5, 3), (9.5, 3.5, 13), "core"),
+] + [box((5.5, 0, z), (10.5, 4.5, z + 1), "copper") for z in (4, 5.5, 7, 8.5, 10, 11.5)])
+model("pnp_transistor", {"body": T + "black_plastic", "top": T + "pnp_top", "lead": T + "lead"},
+      leads_three(5, 5, 11) + [
+          box((5, 0, 5), (11, 6, 10), "body", faces={"up": "top"}),
+          box((5.5, 0, 10), (10.5, 5.5, 11), "body"),
+      ])
+model("p_mosfet", {"body": T + "black_plastic", "top": T + "pmos_top", "steel": T + "steel", "lead": T + "lead"},
+      leads_three(4, 4, 13) + [
+          box((4, 0, 4), (12, 3.5, 10.5), "body", faces={"up": "top"}),
+          box((4, 0, 10.5), (12, 1, 13.5), "steel"),
+          box((7, 1, 11.5), (9, 1.2, 12.5), "body"),
+      ])
+model("voltage_regulator", {"body": T + "black_plastic", "top": T + "regulator_top", "sink": T + "heatsink",
+                            "lead": T + "lead"}, leads_three(4, 4, 13) + [
+    box((4, 0, 4), (12, 3.5, 9.5), "body", faces={"up": "top"}),
+    box((3, 0, 9.5), (13, 7, 10.5), "sink"),
+] + [box((x, 0, 10.5), (x + 1, 7, 13), "sink") for x in (3, 5, 7, 9, 11, 12)])
+model("photoresistor", {"top": T + "ldr_top", "side": T + "insulator", "lead": T + "lead"}, leads_two() + [
+    box((5, 0, 5), (11, 1.5, 11), "side", faces={"up": "top"}),
+])
+for state, h in (("off", 6), ("on", 4.2)):
+    model("push_button_" + state, {"base": T + "switch_base", "cap": T + "button_red", "lead": T + "lead",
+                                    "steel": T + "steel"}, leads_two() + [
+        box((4, 0, 4), (12, 3, 12), "base"),
+        box((5, 3, 5), (11, 3.5, 11), "steel"),
+        box((5.5, 3.5, 5.5), (10.5, h, 10.5), "cap"),
+    ])
+
+
+def gate_model(name, three):
+    leads = leads_three(3.5, 3.5, 12.5) if three else [lead_front(3.5), lead_back(12.5)]
+    model(name, {"body": T + "black_plastic", "label": T + "gate_and", "lead": T + "lead", "steel": T + "steel"},
+          leads + [box((4.5, 0.5, 3.5), (11.5, 3, 12.5), "body", faces={"up": "label"})]
+          + [box((x0, 0, z), (x1, 2, z + 0.8), "steel") for z in (4, 5.25, 6.5, 7.75, 9, 10.25, 11.5)
+             for x0, x1 in ((3.7, 4.5), (11.5, 12.3))])
+
+
+gate_model("logic_gate_three", True)
+gate_model("logic_gate_two", False)

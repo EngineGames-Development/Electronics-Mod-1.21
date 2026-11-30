@@ -36,7 +36,10 @@ FLOOR = {
     "npn_transistor": THREE, "n_mosfet": THREE, "op_amp": THREE, "buzzer": TWO,
     "relay": None, "battery": None, "solar_cell": None, "panel_meter": None,
     "redstone_input": None, "redstone_output": None,
+    "zener_diode": TWO, "inductor": TWO, "pnp_transistor": THREE, "p_mosfet": THREE,
+    "voltage_regulator": THREE, "photoresistor": TWO,
 }
+GATES = ["not", "and", "or", "nand", "nor", "xor"]
 LEDS = ["red", "yellow", "green", "blue", "white"]
 INSTRUMENTS = ["power_supply", "function_generator", "oscilloscope"]
 ALL_LIGHT = "|".join(str(i) for i in range(1, 16))
@@ -65,6 +68,10 @@ def blockstates():
     write(os.path.join(bs, "lamp.json"), {"multipart": facing_parts("lamp_off", {"light": "0"}) + facing_parts("lamp_on", {"light": ALL_LIGHT})})
     write(os.path.join(bs, "toggle_switch.json"), {"multipart": facing_parts("toggle_switch_off", {"powered": "false"})
                                                    + facing_parts("toggle_switch_on", {"powered": "true"})})
+    write(os.path.join(bs, "push_button.json"), {"multipart": facing_parts("push_button_off", {"powered": "false"})
+                                                 + facing_parts("push_button_on", {"powered": "true"})})
+    for g in GATES:
+        write(os.path.join(bs, f"logic_{g}.json"), {"multipart": facing_parts(f"logic_{g}", solder=TWO if g == "not" else THREE)})
     for name in INSTRUMENTS + ["soldering_station", "burnt_component"]:
         write(os.path.join(bs, name + ".json"), {"variants": {f"facing={f}": {"model": m(name), "y": y} for f, y in FACINGS.items()}})
     wire = [{"apply": {"model": m("copper_wire_dot")}}]
@@ -80,6 +87,9 @@ def block_models():
     for c in LEDS:
         write(os.path.join(bm, f"led_{c}.json"), {"parent": m("led_base"), "textures": {"led": m(f"led_{c}"), "particle": m(f"led_{c}")}})
         write(os.path.join(bm, f"led_{c}_on.json"), {"parent": m("led_base"), "textures": {"led": m(f"led_{c}_on"), "particle": m(f"led_{c}_on")}})
+    for g in GATES:
+        parent = "logic_gate_two" if g == "not" else "logic_gate_three"
+        write(os.path.join(bm, f"logic_{g}.json"), {"parent": m(parent), "textures": {"label": m(f"gate_{g}")}})
     write(os.path.join(bm, "lamp_off.json"), {"parent": m("lamp_base"), "textures": {"glass": m("lamp_glass")}})
     write(os.path.join(bm, "lamp_on.json"), {"parent": m("lamp_base"), "textures": {"glass": m("lamp_glass_on")}})
     for name in ["tin_ore", "deepslate_tin_ore", "tin_block"]:
@@ -104,12 +114,15 @@ def item_models():
                         "electronics_workbench": "electronics_workbench", "tin_ore": "tin_ore",
                         "deepslate_tin_ore": "deepslate_tin_ore", "tin_block": "tin_block"})
     block_items.update({n: n for n in INSTRUMENTS})
+    block_items.update({f"logic_{g}": f"logic_{g}" for g in GATES})
+    block_items["push_button"] = "push_button_off"
     for item, model in block_items.items():
         write(os.path.join(im, item + ".json"), {"parent": m(model)})
 
 
 # ------------------------------------------------------------------------------ loot
-BE_BLOCKS = list(FLOOR) + [f"led_{c}" for c in LEDS] + ["lamp", "toggle_switch"] + INSTRUMENTS
+BE_BLOCKS = list(FLOOR) + [f"led_{c}" for c in LEDS] + ["lamp", "toggle_switch", "push_button"] + INSTRUMENTS \
+    + [f"logic_{g}" for g in GATES]
 PLAIN_BLOCKS = ["copper_wire", "wire_crossover", "ground", "tin_block", "soldering_station", "electronics_workbench"]
 
 
@@ -218,6 +231,23 @@ def recipes():
     shapeless("ground", ["copper_wire", "minecraft:iron_ingot"], "ground", 2)
     shapeless("wire_crossover", ["copper_wire", "copper_wire", "minecraft:clay_ball"], "wire_crossover", 2)
 
+    # components added later
+    shapeless("zener_diode", ["diode", "minecraft:redstone"], "zener_diode")
+    shaped("inductor", ["WWW", "WIW"], {"W": "copper_wire", "I": "minecraft:iron_ingot"}, "inductor", 2)
+    shaped("pnp_transistor", [" S ", "WLW"], {"S": "silicon_wafer", "W": "copper_wire", "L": "minecraft:lapis_lazuli"}, "pnp_transistor", 2)
+    shaped("p_mosfet", [" S ", "WQW"], {"S": "silicon_wafer", "W": "copper_wire", "Q": "minecraft:quartz"}, "p_mosfet", 2)
+    shaped("voltage_regulator", ["NNN", "SRS", "WWW"], {"N": "minecraft:iron_nugget", "S": "silicon_wafer",
+                                                        "R": "minecraft:redstone", "W": "copper_wire"}, "voltage_regulator")
+    shapeless("photoresistor", ["carbon_film", "minecraft:glass_pane", "copper_wire", "copper_wire"], "photoresistor", 2)
+    shapeless("push_button", ["minecraft:stone_button", "copper_wire", "copper_wire"], "push_button")
+    # logic: everything is built from NAND gates, like in real digital electronics
+    shapeless("logic_nand", ["silicon_wafer", "silicon_wafer", "minecraft:redstone_torch", "pcb"], "logic_nand", 2)
+    shapeless("logic_not", ["logic_nand"], "logic_not")
+    shapeless("logic_and", ["logic_nand", "logic_not"], "logic_and")
+    shapeless("logic_or", ["logic_nand", "logic_nand", "logic_nand"], "logic_or")
+    shapeless("logic_nor", ["logic_or", "logic_not"], "logic_nor")
+    shapeless("logic_xor", ["logic_nand", "logic_nand", "logic_nand", "logic_nand"], "logic_xor")
+
     # instruments & tools
     shaped("power_supply", ["ILI", "PRP", "IWI"], {"I": "minecraft:iron_ingot", "L": "lcd_display", "P": "pcb",
                                                     "R": "minecraft:redstone_block", "W": "copper_wire"}, "power_supply")
@@ -231,7 +261,7 @@ def recipes():
     shaped("screwdriver", ["  N", " N ", "D  "], {"N": "minecraft:iron_nugget", "D": "minecraft:red_dye"}, "screwdriver")
     shaped("electronics_workbench", ["PLP", "ITI"], {"P": "pcb", "L": "lcd_display", "I": "minecraft:iron_ingot",
                                                      "T": "minecraft:crafting_table"}, "electronics_workbench")
-    pages = [json.dumps({"translate": f"book.{MOD}.page{i}"}) for i in range(1, 13)]
+    pages = [json.dumps({"translate": f"book.{MOD}.page{i}"}) for i in range(1, 15)]
     shapeless("electronics_handbook", ["minecraft:book", "copper_wire"], "minecraft:written_book", components={
         "minecraft:written_book_content": {"title": "Electronics Handbook", "author": "EngineGames", "pages": pages}})
 

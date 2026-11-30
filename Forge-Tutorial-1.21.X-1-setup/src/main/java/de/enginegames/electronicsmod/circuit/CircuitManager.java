@@ -135,6 +135,7 @@ public final class CircuitManager {
             Circuit c = build(seed);
             circuits.add(c);
         }
+        circuits.removeIf(c -> c.removed);
     }
 
     private void invalidate(BlockPos p, Set<BlockPos> seeds) {
@@ -166,9 +167,21 @@ public final class CircuitManager {
             BlockPos p = queue.poll();
             BlockState state = level.getBlockState(p);
             if (!(state.getBlock() instanceof ElectricalBlock eb)) continue;
-            if (keys.size() >= maxBlocks) {
-                c.tooLarge = true;
-                break;
+            if (!c.tooLarge && keys.size() >= maxBlocks) c.tooLarge = true;
+            if (c.tooLarge) {
+                // keep flood-filling cheaply (positions only) so the whole network belongs to this one
+                // "too large" circuit; otherwise every seed would build another overlapping circuit
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    if (eb.terminalAt(state, d) < 0) continue;
+                    BlockPos q = p.relative(d);
+                    if (!level.isLoaded(q)) continue;
+                    BlockState qs = level.getBlockState(q);
+                    if (qs.getBlock() instanceof ElectricalBlock qb && qb.terminalAt(qs, d.getOpposite()) >= 0
+                            && visited.size() < maxBlocks * 4 && visited.add(q)) {
+                        queue.add(q);
+                    }
+                }
+                continue;
             }
             int[] pk = keysFor(keys, uf, p, state, eb);
             for (Direction d : Direction.Plane.HORIZONTAL) {
@@ -187,6 +200,7 @@ public final class CircuitManager {
         }
 
         // assign node numbers
+        Set<Circuit> stale = new HashSet<>();
         Map<Integer, Integer> rootToNode = new HashMap<>();
         rootToNode.put(uf.find(0), 0);
         int next = 1;
@@ -203,10 +217,28 @@ public final class CircuitManager {
                 nodes[i] = node;
             }
             c.nodeMap.put(e.getKey(), nodes);
-            byPos.put(e.getKey(), c);
-            if (level.getBlockEntity(e.getKey()) instanceof ComponentBlockEntity be) {
+            claim(e.getKey(), c, stale);
+            if (!c.tooLarge && level.getBlockEntity(e.getKey()) instanceof ComponentBlockEntity be) {
                 c.components.add(be);
                 be.setCircuit(c);
+            }
+        }
+        if (c.tooLarge) {
+            for (BlockPos p : visited) {
+                if (c.nodeMap.containsKey(p)) continue;
+                c.nodeMap.put(p, new int[0]);
+                claim(p, c, stale);
+            }
+        }
+        // circuits that lost positions to this one are stale: drop them and rebuild their rest next tick
+        for (Circuit old : stale) {
+            old.removed = true;
+            for (ComponentBlockEntity be : old.components) be.setCircuit(null);
+            for (BlockPos q : old.nodeMap.keySet()) {
+                if (byPos.get(q) == old) {
+                    byPos.remove(q);
+                    dirty.add(q);
+                }
             }
         }
         c.nodeCount = next;
@@ -214,6 +246,16 @@ public final class CircuitManager {
         // the dense solver costs O(n^3): refuse to simulate huge circuits instead of freezing the server
         if (next > Config.maxCircuitNodes()) c.tooLarge = true;
         return c;
+    }
+
+    private void claim(BlockPos p, Circuit c, Set<Circuit> stale) {
+        Circuit old = byPos.put(p, c);
+        if (old != null && old != c && !old.removed) stale.add(old);
+    }
+
+    /** Number of circuits currently tracked (for tests and debugging). */
+    public int circuitCount() {
+        return circuits.size();
     }
 
     private static int[] keysFor(Map<BlockPos, int[]> keys, UnionFind uf, BlockPos p, BlockState state, ElectricalBlock eb) {

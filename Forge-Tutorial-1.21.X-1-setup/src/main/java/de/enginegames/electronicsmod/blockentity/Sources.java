@@ -41,6 +41,11 @@ public final class Sources {
         }
 
         @Override
+        protected double sanitizeValue(double v) {
+            return clamp(v, 0, 1, 1);
+        }
+
+        @Override
         public SimElement element() {
             el.setEmf(emf(value));
             return el;
@@ -130,6 +135,11 @@ public final class Sources {
         }
 
         @Override
+        protected double sanitizeValue(double v) {
+            return clamp(v, 0, MAX_VOLTAGE, 5);
+        }
+
+        @Override
         public SimElement element() {
             el.setEmf(value);
             el.setEnabled(on && !tripped);
@@ -199,8 +209,8 @@ public final class Sources {
         protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
             if (tag.contains("on")) on = tag.getBoolean("on");
             tripped = tag.getBoolean("tripped");
-            shownCurrent = tag.getDouble("si");
-            shownVoltage = tag.getDouble("sv");
+            shownCurrent = clamp(tag.getDouble("si"), -1e6, 1e6, 0);
+            shownVoltage = clamp(tag.getDouble("sv"), -1e6, 1e6, 0);
             super.loadAdditional(tag, r);
         }
     }

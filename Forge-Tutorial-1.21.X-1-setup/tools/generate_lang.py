@@ -92,6 +92,31 @@ block("oscilloscope", "Oscilloscope", "Oszilloskop", "Plots the voltage of its p
       "Zeichnet die Spannung am Tastkopf über die Zeit auf. Rechtsklick zum Öffnen.",
       "Probe: every side except the front", "Tastkopf: alle Seiten außer vorne")
 
+block("zener_diode", "Zener Diode", "Zener-Diode", "Breaks down in reverse at its zener voltage – a simple voltage limiter.",
+      "Bricht in Sperrrichtung bei der Zenerspannung durch – ein einfacher Spannungsbegrenzer.",
+      "Front: anode, back: cathode (black band)", "Vorne: Anode, hinten: Kathode (schwarzer Ring)")
+block("inductor", "Inductor", "Spule", "Stores energy in its magnetic field: U = L · dI/dt. The current changes slowly.",
+      "Speichert Energie im Magnetfeld: U = L · dI/dt. Der Strom ändert sich nur langsam.")
+block("pnp_transistor", "PNP Transistor", "PNP-Transistor", "Mirror image of the NPN: conducts when the base is pulled below the emitter.",
+      "Spiegelbild des NPN: leitet, wenn die Basis unter den Emitter gezogen wird.",
+      "Front: collector, left: base, back: emitter", "Vorne: Kollektor, links: Basis, hinten: Emitter")
+block("p_mosfet", "P-Channel MOSFET", "P-Kanal-MOSFET", "Turns on when the gate is at least 2 V below the source. Ideal high-side switch.",
+      "Schaltet ein, wenn das Gate mindestens 2 V unter der Source liegt. Idealer High-Side-Schalter.",
+      "Front: drain, left: gate, back: source", "Vorne: Drain, links: Gate, hinten: Source")
+block("voltage_regulator", "Voltage Regulator 7805", "Spannungsregler 7805", "Turns 7–30 V into stable 5 V. Needs 2 V headroom, max 1.5 A.",
+      "Macht aus 7–30 V stabile 5 V. Braucht 2 V Reserve, max. 1,5 A.",
+      "Back: input, left: ground, front: output", "Hinten: Eingang, links: Masse, vorne: Ausgang")
+block("photoresistor", "Photoresistor (LDR)", "Fotowiderstand (LDR)", "About 1 MΩ in the dark, 1 kΩ in bright light.",
+      "Etwa 1 MΩ im Dunkeln, 1 kΩ bei hellem Licht.")
+block("push_button", "Push Button", "Taster", "Closes for one second when pressed.", "Schließt beim Drücken für eine Sekunde.")
+for g, en, de in (("not", "NOT Gate", "NICHT-Gatter (NOT)"), ("and", "AND Gate", "UND-Gatter (AND)"), ("or", "OR Gate", "ODER-Gatter (OR)"),
+                  ("nand", "NAND Gate", "NAND-Gatter"), ("nor", "NOR Gate", "NOR-Gatter"), ("xor", "XOR Gate", "XOR-Gatter")):
+    two = g == "not"
+    block(f"logic_{g}", en, de, "5 V logic with internal supply. Input above 2.5 V = 1. Needs a ground block in the circuit.",
+          "5-V-Logik mit interner Versorgung. Eingang über 2,5 V = 1. Braucht einen Masse-Block in der Schaltung.",
+          "Back: input, front: output" if two else "Left: input A, back: input B, front: output",
+          "Hinten: Eingang, vorne: Ausgang" if two else "Links: Eingang A, hinten: Eingang B, vorne: Ausgang")
+
 # --- items
 item("raw_tin", "Raw Tin", "Rohzinn")
 item("tin_ingot", "Tin Ingot", "Zinnbarren")
@@ -118,7 +143,8 @@ for k, en, de in (("pin", "pin", "Anschluss"), ("plus", "+", "+"), ("minus", "�
                   ("cathode", "cathode", "Kathode"), ("collector", "collector", "Kollektor"), ("base", "base", "Basis"),
                   ("emitter", "emitter", "Emitter"), ("drain", "drain", "Drain"), ("gate", "gate", "Gate"),
                   ("source", "source", "Source"), ("output", "output", "Ausgang"), ("inverting", "− input", "−Eingang"),
-                  ("non_inverting", "+ input", "+Eingang"), ("pot_a", "A", "A"), ("wiper", "wiper", "Schleifer"),
+                  ("non_inverting", "+ input", "+Eingang"),
+                  ("input_a", "input A", "Eingang A"), ("input_b", "input B", "Eingang B"), ("pot_a", "A", "A"), ("wiper", "wiper", "Schleifer"),
                   ("pot_b", "B", "B"), ("probe", "probe", "Tastkopf"), ("input", "input", "Eingang"), ("wire", "wire", "Draht"),
                   ("node", "node", "Knoten"), ("ground", "ground", "Masse"), ("north_south", "N/S conductor", "N/S-Leiter"),
                   ("east_west", "E/W conductor", "O/W-Leiter")):
@@ -148,6 +174,16 @@ add(f"info.{M}.on", "on", "an")
 add(f"info.{M}.off", "off", "aus")
 add(f"info.{M}.redstone_in", "redstone %s → %s", "Redstone %s → %s")
 add(f"info.{M}.redstone_out", "redstone output %s", "Redstone-Ausgang %s")
+
+add(f"info.{M}.zener_mode.off", "blocking (Uz %s)", "sperrend (Uz %s)")
+add(f"info.{M}.zener_mode.forward", "forward conducting (Uz %s)", "leitend in Flussrichtung (Uz %s)")
+add(f"info.{M}.zener_mode.breakdown", "zener breakdown at %s", "Zener-Durchbruch bei %s")
+add(f"info.{M}.regulator_mode.off", "off (input too low)", "aus (Eingang zu niedrig)")
+add(f"info.{M}.regulator_mode.dropout", "dropout – input too low for 5 V", "Dropout – Eingang zu niedrig für 5 V")
+add(f"info.{M}.regulator_mode.regulating", "regulating 5 V", "regelt 5 V")
+add(f"info.{M}.gate", "%s in %s → out %s", "%s Eingang %s → Ausgang %s")
+add(f"info.{M}.inductor", "current %s, energy %s", "Strom %s, Energie %s")
+add(f"info.{M}.ldr", "light %s → %s", "Licht %s → %s")
 
 # --- messages
 add(f"message.{M}.pot_position", "Potentiometer: %s%% (A–W %s, W–B %s)", "Potentiometer: %s%% (A–S %s, S–B %s)")
@@ -220,6 +256,12 @@ BOOK = [
      "§lRedstone§r\nRedstone-Spannungswandler gibt 1 V pro Signalstufe aus. Spannungs-Redstone-Wandler gibt 1 Stufe pro Volt aus. Relais schließen bei Redstone. Masse-Blöcke setzen 0 V."),
     ("§lIdeas§r\n• RC timer: 10 kΩ + 1000 µF\n• Transistor switch for a lamp\n• Op-amp comparator\n• Blinking LED with the function generator\n• Solar night light\n\nHave fun!",
      "§lIdeen§r\n• RC-Timer: 10 kΩ + 1000 µF\n• Transistor schaltet Lampe\n• OPV als Komparator\n• Blinkende LED mit Funktionsgenerator\n• Solar-Nachtlicht\n\nViel Spaß!"),
+]
+BOOK += [
+    ("§lLogic§r\nGates use 5 V logic: above 2.5 V is 1. Put a ground block in the circuit! Inputs left/back, output front. Every gate is crafted from NAND gates – just like real chips. Three NOT gates in a loop blink.",
+     "§lLogik§r\nGatter nutzen 5-V-Logik: über 2,5 V ist 1. Setze einen Masse-Block in die Schaltung! Eingänge links/hinten, Ausgang vorne. Alle Gatter werden aus NAND-Gattern gebaut – wie echte Chips. Drei NOT im Kreis blinken."),
+    ("§lMore parts§r\nZener: voltage limiter. Coil: slow current change. PNP / P-MOSFET: switch the plus side. 7805: stable 5 V from 7–30 V. LDR: resistance falls with light. Push button: closes for 1 s.",
+     "§lMehr Bauteile§r\nZener: Spannungsbegrenzer. Spule: langsame Stromänderung. PNP / P-MOSFET: schalten die Plus-Seite. 7805: stabile 5 V aus 7–30 V. LDR: Widerstand sinkt mit Licht. Taster: schließt für 1 s."),
 ]
 for i, (en, de) in enumerate(BOOK, 1):
     add(f"book.{M}.page{i}", en, de)

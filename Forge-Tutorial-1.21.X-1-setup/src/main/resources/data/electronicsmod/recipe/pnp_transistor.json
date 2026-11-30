@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "WLW"
+  ],
+  "key": {
+    "S": {
+      "item": "electronicsmod:silicon_wafer"
+    },
+    "W": {
+      "item": "electronicsmod:copper_wire"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    }
+  },
+  "result": {
+    "id": "electronicsmod:pnp_transistor",
+    "count": 2
+  }
+}

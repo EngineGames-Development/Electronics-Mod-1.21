@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "electronicsmod:logic_nand"
+    },
+    {
+      "item": "electronicsmod:logic_nand"
+    },
+    {
+      "item": "electronicsmod:logic_nand"
+    }
+  ],
+  "result": {
+    "id": "electronicsmod:logic_or",
+    "count": 1
+  }
+}

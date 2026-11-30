@@ -5,6 +5,7 @@ import de.enginegames.electronicsmod.circuit.Circuit;
 import de.enginegames.electronicsmod.registry.ModBlockEntities;
 import de.enginegames.electronicsmod.registry.ModBlocks;
 import de.enginegames.electronicsmod.sim.CapacitorElement;
+import de.enginegames.electronicsmod.sim.InductorElement;
 import de.enginegames.electronicsmod.sim.PotentiometerElement;
 import de.enginegames.electronicsmod.sim.ResistorElement;
 import de.enginegames.electronicsmod.sim.SimElement;
@@ -37,6 +38,11 @@ public final class PassiveParts {
         }
 
         @Override
+        protected double sanitizeValue(double v) {
+            return ValueSeries.RESISTOR.clamp(v);
+        }
+
+        @Override
         public SimElement element() {
             el.setResistance(value);
             return el;
@@ -65,6 +71,11 @@ public final class PassiveParts {
 
         public Potentiometer(BlockPos pos, BlockState state) {
             super(ModBlockEntities.POTENTIOMETER.get(), pos, state, ValueSeries.POTENTIOMETER.defaultValue());
+        }
+
+        @Override
+        protected double sanitizeValue(double v) {
+            return ValueSeries.POTENTIOMETER.clamp(v);
         }
 
         @Override
@@ -117,7 +128,7 @@ public final class PassiveParts {
         @Override
         protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
             super.loadAdditional(tag, r);
-            if (tag.contains("pos")) position = tag.getDouble("pos");
+            if (tag.contains("pos")) position = clamp(tag.getDouble("pos"), 0, 1, 0.5);
         }
     }
 
@@ -127,6 +138,11 @@ public final class PassiveParts {
 
         public Capacitor(BlockPos pos, BlockState state) {
             super(ModBlockEntities.CAPACITOR.get(), pos, state, ValueSeries.CAPACITOR.defaultValue());
+        }
+
+        @Override
+        protected double sanitizeValue(double v) {
+            return ValueSeries.CAPACITOR.clamp(v);
         }
 
         @Override
@@ -162,7 +178,7 @@ public final class PassiveParts {
         @Override
         protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
             super.loadAdditional(tag, r);
-            el.setStoredVoltage(tag.getDouble("vc"));
+            el.setStoredVoltage(clamp(tag.getDouble("vc"), -1000, 1000, 0));
         }
     }
 
@@ -171,6 +187,11 @@ public final class PassiveParts {
 
         public Fuse(BlockPos pos, BlockState state) {
             super(ModBlockEntities.FUSE.get(), pos, state, ValueSeries.FUSE.defaultValue());
+        }
+
+        @Override
+        protected double sanitizeValue(double v) {
+            return ValueSeries.FUSE.clamp(v);
         }
 
         @Override
@@ -206,6 +227,10 @@ public final class PassiveParts {
             return getBlockState().is(ModBlocks.RELAY.get());
         }
 
+        private boolean isButton() {
+            return getBlockState().is(ModBlocks.PUSH_BUTTON.get());
+        }
+
         private boolean closed() {
             return getBlockState().getValue(StatefulComponentBlock.POWERED);
         }
@@ -223,6 +248,7 @@ public final class PassiveParts {
 
         @Override
         public void prepare(ServerLevel level, long time) {
+            if (isButton()) return; // released by a scheduled block tick, see StatefulComponentBlock.Powered
             if (!isRelay()) return;
             boolean signal = level.hasNeighborSignal(worldPosition);
             if (signal != closed()) {
@@ -239,6 +265,15 @@ public final class PassiveParts {
         @Override
         public void onUse(Player player, boolean sneaking) {
             if (level == null || isRelay()) return;
+            if (isButton()) {
+                // scheduled ticks are saved with the chunk, so the button always releases
+                level.scheduleTick(worldPosition, getBlockState().getBlock(), 20);
+                if (!closed()) {
+                    level.setBlock(worldPosition, getBlockState().setValue(StatefulComponentBlock.POWERED, true), Block.UPDATE_ALL);
+                    level.playSound(null, worldPosition, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS, 0.4f, 0.7f);
+                }
+                return;
+            }
             boolean on = !closed();
             level.setBlock(worldPosition, getBlockState().setValue(StatefulComponentBlock.POWERED, on), Block.UPDATE_ALL);
             level.playSound(null, worldPosition, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.5f, on ? 0.6f : 0.5f);
@@ -247,6 +282,96 @@ public final class PassiveParts {
         @Override
         public void afterTick(ServerLevel level, Circuit c, List<Runnable> deferred) {
             checkOverload(level, Math.abs(el.getCurrent()) > 10, Math.abs(el.getCurrent()) > 50, 40, deferred);
+        }
+    }
+
+    /** Inductor (coil). 'value' = inductance in Henry. */
+    public static class Inductor extends ComponentBlockEntity {
+        private final InductorElement el = new InductorElement(1.0);
+
+        public Inductor(BlockPos pos, BlockState state) {
+            super(ModBlockEntities.INDUCTOR.get(), pos, state, ValueSeries.INDUCTOR.defaultValue());
+        }
+
+        @Override
+        protected double sanitizeValue(double v) {
+            return ValueSeries.INDUCTOR.clamp(v);
+        }
+
+        @Override
+        public SimElement element() {
+            el.setInductance(value);
+            return el;
+        }
+
+        @Override
+        public double measureResistance() {
+            return 0;
+        }
+
+        @Override
+        public void afterTick(ServerLevel level, Circuit c, List<Runnable> deferred) {
+            double i = Math.abs(el.getStoredCurrent());
+            checkOverload(level, i > 3, i > 15, 60, deferred);
+        }
+
+        @Override
+        public void appendInfo(List<Component> info) {
+            info.add(Component.translatable("info.electronicsmod.inductor", Units.format(el.getStoredCurrent(), "A"),
+                    Units.format(el.getEnergy(), "J")));
+        }
+
+        @Override
+        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider r) {
+            super.saveAdditional(tag, r);
+            tag.putDouble("il", el.getStoredCurrent());
+        }
+
+        @Override
+        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
+            super.loadAdditional(tag, r);
+            el.setStoredCurrent(clamp(tag.getDouble("il"), -1000, 1000, 0));
+        }
+    }
+
+    /** Light dependent resistor: about 1 MOhm in the dark, 1 kOhm in bright light. */
+    public static class Photoresistor extends ComponentBlockEntity {
+        private final ResistorElement el = new ResistorElement(1e6);
+        private int light = -1;
+
+        public Photoresistor(BlockPos pos, BlockState state) {
+            super(ModBlockEntities.PHOTORESISTOR.get(), pos, state, 0);
+        }
+
+        private double resistance() {
+            return 1e6 * Math.pow(10, -3.0 * Math.max(0, light) / 15.0);
+        }
+
+        @Override
+        public SimElement element() {
+            el.setResistance(resistance());
+            return el;
+        }
+
+        @Override
+        public void prepare(ServerLevel level, long time) {
+            if (light < 0 || time % 5 == 0) light = level.getMaxLocalRawBrightness(worldPosition);
+        }
+
+        @Override
+        public double measureResistance() {
+            return resistance();
+        }
+
+        @Override
+        public void afterTick(ServerLevel level, Circuit c, List<Runnable> deferred) {
+            double p = el.getPower();
+            checkOverload(level, p > 0.2, p > 2, 40, deferred);
+        }
+
+        @Override
+        public void appendInfo(List<Component> info) {
+            info.add(Component.translatable("info.electronicsmod.ldr", Math.max(0, light), Units.format(resistance(), "Ω")));
         }
     }
 }

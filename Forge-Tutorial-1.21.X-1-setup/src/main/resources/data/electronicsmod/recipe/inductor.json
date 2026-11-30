@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "WIW"
+  ],
+  "key": {
+    "W": {
+      "item": "electronicsmod:copper_wire"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "electronicsmod:inductor",
+    "count": 2
+  }
+}

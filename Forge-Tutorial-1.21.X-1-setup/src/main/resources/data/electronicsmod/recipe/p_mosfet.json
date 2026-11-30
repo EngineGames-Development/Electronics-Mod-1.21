@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "WQW"
+  ],
+  "key": {
+    "S": {
+      "item": "electronicsmod:silicon_wafer"
+    },
+    "W": {
+      "item": "electronicsmod:copper_wire"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    }
+  },
+  "result": {
+    "id": "electronicsmod:p_mosfet",
+    "count": 2
+  }
+}

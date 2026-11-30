@@ -57,8 +57,29 @@ public abstract class ComponentBlockEntity extends BlockEntity {
     }
 
     public void setValue(double value) {
-        this.value = value;
+        this.value = sanitizeValue(value);
         sync();
+    }
+
+    /**
+     * Validates the primary value. Values can come from untrusted sources (item data components
+     * sent by creative clients, edited NBT), so non-finite values are replaced and subclasses clamp
+     * to their physical range.
+     */
+    protected double sanitizeValue(double v) {
+        return Double.isFinite(v) ? v : defaultValue;
+    }
+
+    /** Helper for subclasses: finite and inside [min, max], otherwise 'fallback'. */
+    protected static double clamp(double v, double min, double max, double fallback) {
+        if (!Double.isFinite(v)) return fallback;
+        return Math.max(min, Math.min(max, v));
+    }
+
+    /** Only operators may write raw block entity data (e.g. via the block_entity_data component). */
+    @Override
+    public boolean onlyOpCanSetNbt() {
+        return true;
     }
 
     public boolean isSoldered() {
@@ -228,7 +249,7 @@ public abstract class ComponentBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        if (tag.contains("value")) value = tag.getDouble("value");
+        if (tag.contains("value")) value = sanitizeValue(tag.getDouble("value"));
         if (level != null && level.isClientSide) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_IMMEDIATE);
         }
@@ -237,7 +258,7 @@ public abstract class ComponentBlockEntity extends BlockEntity {
     @Override
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
-        value = input.getOrDefault(ModDataComponents.VALUE.get(), defaultValue);
+        value = sanitizeValue(input.getOrDefault(ModDataComponents.VALUE.get(), defaultValue));
     }
 
     @Override

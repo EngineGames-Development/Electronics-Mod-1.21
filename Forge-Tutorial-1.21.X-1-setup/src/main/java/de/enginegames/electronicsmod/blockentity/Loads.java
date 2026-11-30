@@ -145,7 +145,7 @@ public final class Loads {
         @Override
         protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
             ammeter = tag.getBoolean("amp");
-            reading = tag.getDouble("reading");
+            reading = clamp(tag.getDouble("reading"), -1e9, 1e9, 0);
             super.loadAdditional(tag, r);
         }
     }
