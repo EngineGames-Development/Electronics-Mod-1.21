@@ -236,4 +236,46 @@ public class CircuitGameTests {
             if (light(h, 4, 2) <= 0) throw new GameTestAssertException("LED behind NOT gate should light");
         });
     }
+
+    /** Regression test: editing a network larger than maxCircuitBlocks must not leak circuits. */
+    @GameTest(template = FLOOR, timeoutTicks = 120, batch = "isolated_limits")
+    public static void oversizedNetworkDoesNotLeak(GameTestHelper h) {
+        de.enginegames.electronicsmod.Config.overrideMaxCircuitBlocksForTests(16);
+        for (int x = 0; x < 8; x++) for (int z = 0; z < 7; z++) wire(h, x, z);
+        CircuitManager m = CircuitManager.get(h.getLevel());
+        int[] baseline = new int[1];
+        h.runAfterDelay(2, () -> baseline[0] = m.circuitCount());
+        for (int i = 0; i < 40; i++) {
+            int tick = 3 + i * 2;
+            boolean remove = i % 2 == 0;
+            h.runAfterDelay(tick, () -> {
+                if (remove) h.setBlock(new BlockPos(3, 1, 3), Blocks.AIR.defaultBlockState());
+                else wire(h, 3, 3);
+            });
+        }
+        h.runAfterDelay(90, () -> {
+            int count = m.circuitCount();
+            de.enginegames.electronicsmod.Config.overrideMaxCircuitBlocksForTests(null);
+            Circuit c = m.circuitAt(h.absolutePos(new BlockPos(0, 1, 0)));
+            if (c == null || !c.isTooLarge()) throw new GameTestAssertException("network should be marked too large");
+            if (count > baseline[0] + 2) throw new GameTestAssertException("circuits leaked: " + baseline[0] + " -> " + count);
+            h.succeed();
+        });
+    }
+
+    /** The push button closes when used and releases itself after one second. */
+    @GameTest(template = FLOOR, timeoutTicks = 60)
+    public static void pushButtonReleases(GameTestHelper h) {
+        place(h, 2, 2, ModBlocks.PUSH_BUTTON.get(), Direction.NORTH, true);
+        BlockPos p = new BlockPos(2, 1, 2);
+        h.runAfterDelay(2, () -> {
+            ComponentBlockEntity be = h.getBlockEntity(p);
+            be.onUse(null, false);
+            if (!h.getBlockState(p).getValue(StatefulComponentBlock.POWERED)) throw new GameTestAssertException("button should close");
+        });
+        h.runAfterDelay(35, () -> {
+            if (h.getBlockState(p).getValue(StatefulComponentBlock.POWERED)) throw new GameTestAssertException("button should release");
+            h.succeed();
+        });
+    }
 }

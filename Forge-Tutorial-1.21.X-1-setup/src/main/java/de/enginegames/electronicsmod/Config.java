@@ -40,8 +40,16 @@ public final class Config {
         return SPEC.isLoaded() ? SUBSTEPS.get() : 2;
     }
 
+    private static volatile Integer testMaxBlocks;
+
     public static int maxCircuitBlocks() {
+        if (testMaxBlocks != null) return testMaxBlocks;
         return SPEC.isLoaded() ? MAX_BLOCKS.get() : 4096;
+    }
+
+    /** GameTests only: temporarily lower the block limit (null = use the config). */
+    public static void overrideMaxCircuitBlocksForTests(Integer value) {
+        testMaxBlocks = value;
     }
 
     public static int maxCircuitNodes() {

@@ -55,6 +55,20 @@ public final class ValueSeries {
         return values.length;
     }
 
+    public double min() {
+        return values[0];
+    }
+
+    public double max() {
+        return values[values.length - 1];
+    }
+
+    /** Clamps a value into the series range; non-finite values become the default. */
+    public double clamp(double v) {
+        if (!Double.isFinite(v)) return defaultValue;
+        return Math.max(min(), Math.min(max(), v));
+    }
+
     public double get(int i) {
         return values[Math.max(0, Math.min(values.length - 1, i))];
     }

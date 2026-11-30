@@ -38,6 +38,11 @@ public final class PassiveParts {
         }
 
         @Override
+        protected double sanitizeValue(double v) {
+            return ValueSeries.RESISTOR.clamp(v);
+        }
+
+        @Override
         public SimElement element() {
             el.setResistance(value);
             return el;
@@ -66,6 +71,11 @@ public final class PassiveParts {
 
         public Potentiometer(BlockPos pos, BlockState state) {
             super(ModBlockEntities.POTENTIOMETER.get(), pos, state, ValueSeries.POTENTIOMETER.defaultValue());
+        }
+
+        @Override
+        protected double sanitizeValue(double v) {
+            return ValueSeries.POTENTIOMETER.clamp(v);
         }
 
         @Override
@@ -118,7 +128,7 @@ public final class PassiveParts {
         @Override
         protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
             super.loadAdditional(tag, r);
-            if (tag.contains("pos")) position = tag.getDouble("pos");
+            if (tag.contains("pos")) position = clamp(tag.getDouble("pos"), 0, 1, 0.5);
         }
     }
 
@@ -128,6 +138,11 @@ public final class PassiveParts {
 
         public Capacitor(BlockPos pos, BlockState state) {
             super(ModBlockEntities.CAPACITOR.get(), pos, state, ValueSeries.CAPACITOR.defaultValue());
+        }
+
+        @Override
+        protected double sanitizeValue(double v) {
+            return ValueSeries.CAPACITOR.clamp(v);
         }
 
         @Override
@@ -163,7 +178,7 @@ public final class PassiveParts {
         @Override
         protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
             super.loadAdditional(tag, r);
-            el.setStoredVoltage(tag.getDouble("vc"));
+            el.setStoredVoltage(clamp(tag.getDouble("vc"), -1000, 1000, 0));
         }
     }
 
@@ -172,6 +187,11 @@ public final class PassiveParts {
 
         public Fuse(BlockPos pos, BlockState state) {
             super(ModBlockEntities.FUSE.get(), pos, state, ValueSeries.FUSE.defaultValue());
+        }
+
+        @Override
+        protected double sanitizeValue(double v) {
+            return ValueSeries.FUSE.clamp(v);
         }
 
         @Override
@@ -203,8 +223,6 @@ public final class PassiveParts {
             super(ModBlockEntities.SWITCH.get(), pos, state, 0);
         }
 
-        private int pressTicks;
-
         private boolean isRelay() {
             return getBlockState().is(ModBlocks.RELAY.get());
         }
@@ -230,13 +248,7 @@ public final class PassiveParts {
 
         @Override
         public void prepare(ServerLevel level, long time) {
-            if (isButton()) {
-                if (pressTicks > 0 && --pressTicks == 0 && closed()) {
-                    level.setBlock(worldPosition, getBlockState().setValue(StatefulComponentBlock.POWERED, false), Block.UPDATE_CLIENTS);
-                    level.playSound(null, worldPosition, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundSource.BLOCKS, 0.4f, 0.6f);
-                }
-                return;
-            }
+            if (isButton()) return; // released by a scheduled block tick, see StatefulComponentBlock.Powered
             if (!isRelay()) return;
             boolean signal = level.hasNeighborSignal(worldPosition);
             if (signal != closed()) {
@@ -254,7 +266,8 @@ public final class PassiveParts {
         public void onUse(Player player, boolean sneaking) {
             if (level == null || isRelay()) return;
             if (isButton()) {
-                pressTicks = 20;
+                // scheduled ticks are saved with the chunk, so the button always releases
+                level.scheduleTick(worldPosition, getBlockState().getBlock(), 20);
                 if (!closed()) {
                     level.setBlock(worldPosition, getBlockState().setValue(StatefulComponentBlock.POWERED, true), Block.UPDATE_ALL);
                     level.playSound(null, worldPosition, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS, 0.4f, 0.7f);
@@ -278,6 +291,11 @@ public final class PassiveParts {
 
         public Inductor(BlockPos pos, BlockState state) {
             super(ModBlockEntities.INDUCTOR.get(), pos, state, ValueSeries.INDUCTOR.defaultValue());
+        }
+
+        @Override
+        protected double sanitizeValue(double v) {
+            return ValueSeries.INDUCTOR.clamp(v);
         }
 
         @Override
@@ -312,7 +330,7 @@ public final class PassiveParts {
         @Override
         protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
             super.loadAdditional(tag, r);
-            el.setStoredCurrent(tag.getDouble("il"));
+            el.setStoredCurrent(clamp(tag.getDouble("il"), -1000, 1000, 0));
         }
     }
 

@@ -175,6 +175,11 @@ public final class Semiconductors {
         }
 
         @Override
+        protected double sanitizeValue(double v) {
+            return ValueSeries.ZENER.clamp(v);
+        }
+
+        @Override
         public SimElement element() {
             if (el == null || el.getZenerVoltage() != value) el = new ZenerElement(value);
             return el;

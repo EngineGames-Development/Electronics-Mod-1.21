@@ -48,8 +48,12 @@ a server where the player is already trusted; bugs in Minecraft, Forge or other 
 
 ## How the mod is built to be safe
 
-- The server never trusts the client: menu buttons are range checked, all values coming from items
-  or saved data are clamped, and every block interaction goes through vanilla reach/permission checks.
+- The server never trusts the client: menu buttons are range checked, every component value coming
+  from items or saved data is checked for NaN/Infinity and clamped to its physical range, raw block
+  entity data can only be set by operators, and every block interaction goes through vanilla
+  reach/permission checks.
+- Networks larger than `maxCircuitBlocks` are handled as one "too large" circuit (regression test
+  `oversizedNetworkDoesNotLeak`), so editing them cannot leak memory.
 - No network access, no file access, no reflection, no command execution, no deserialization of
   untrusted data besides Minecraft's own NBT/codecs.
 - Developer tools (showcase world builder, GameTests) are excluded from the release jar.
