@@ -7,6 +7,16 @@ Jede Schaltung wird jeden Tick mit der **Knotenpotentialanalyse (MNA)** berechne
 Ohmsches Gesetz, Kirchhoff, Kondensator-Ladekurven, Dioden-Flussspannungen, Transistor-Verstärkung
 und Sättigung verhalten sich wie in echt. Wer zu viel Strom durch ein Bauteil jagt, sieht Rauch – und dann ist es verbrannt.
 
+![Übersicht](docs/screenshots/overview.png)
+
+| Schaltungen im Spiel | Oszilloskop |
+|---|---|
+| ![Schaltungen](docs/screenshots/circuits.png) | ![Oszilloskop](docs/screenshots/oscilloscope.png) |
+
+Alle 3D-Modelle wurden in Blender gebaut (`tools/blender/electronics_models.blend`):
+
+![Blender-Modelle](docs/screenshots/blender_models.png)
+
 ## Spielen
 
 1. Mod bauen: `cd Forge-Tutorial-1.21.X-1-setup && ./gradlew build`

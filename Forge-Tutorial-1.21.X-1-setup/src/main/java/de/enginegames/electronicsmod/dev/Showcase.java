@@ -62,7 +62,10 @@ public final class Showcase {
         part(level, o.offset(3, 0, 5), ModBlocks.RESISTOR.get(), Direction.EAST, be -> be.setValue(150));
         part(level, o.offset(4, 0, 5), ModBlocks.LED_GREEN.get(), Direction.WEST, be -> { });
         wire(level, o.offset(5, 0, 5));
-        for (int x = 0; x <= 5; x++) wire(level, o.offset(x, 0, 6));
+        // return path one row further away, so it does not short the generator output
+        for (int x = 0; x <= 5; x++) wire(level, o.offset(x, 0, 7));
+        wire(level, o.offset(0, 0, 6));
+        wire(level, o.offset(5, 0, 6));
         wire(level, o.offset(0, 0, 5));
         part(level, o.offset(0, 0, 4), ModBlocks.GROUND.get(), Direction.NORTH, be -> { });
         part(level, o.offset(2, 0, 4), ModBlocks.OSCILLOSCOPE.get(), Direction.NORTH, be -> { });
@@ -97,9 +100,12 @@ public final class Showcase {
         double[] view = switch (mode) {
             case "gallery" -> new double[]{6.5, 4.5, 16.5, 180, 40};
             case "close" -> new double[]{2.5, 2.2, -1.5, 0, 45};
-            default -> new double[]{6.5, 7, -4.5, 0, 50};
+            default -> new double[]{6.5, 6, -5.5, 0, 45};
         };
-        player.teleportTo(level, o.getX() + view[0], o.getY() + view[1], o.getZ() + view[2], (float) view[3], (float) view[4]);
+        player.getAbilities().flying = true;
+        player.onUpdateAbilities();
+        level.getServer().tell(new net.minecraft.server.TickTask(level.getServer().getTickCount() + 40, () ->
+                player.teleportTo(level, o.getX() + view[0], o.getY() + view[1], o.getZ() + view[2], (float) view[3], (float) view[4])));
     }
 
     private static void wire(ServerLevel level, BlockPos p) {
