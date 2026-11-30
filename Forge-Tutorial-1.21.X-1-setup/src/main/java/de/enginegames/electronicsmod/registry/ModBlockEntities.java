@@ -26,17 +26,29 @@ public final class ModBlockEntities {
     public static final RegistryObject<BlockEntityType<PassiveParts.Fuse>> FUSE =
             reg("fuse", PassiveParts.Fuse::new, ModBlocks.FUSE);
     public static final RegistryObject<BlockEntityType<PassiveParts.Switch>> SWITCH =
-            reg("switch", PassiveParts.Switch::new, ModBlocks.TOGGLE_SWITCH, ModBlocks.RELAY);
+            reg("switch", PassiveParts.Switch::new, ModBlocks.TOGGLE_SWITCH, ModBlocks.RELAY, ModBlocks.PUSH_BUTTON);
     @SuppressWarnings("unchecked")
     public static final RegistryObject<BlockEntityType<Semiconductors.Diode>> DIODE =
             reg("diode", Semiconductors.Diode::new, ModBlocks.DIODE, ModBlocks.LED_RED, ModBlocks.LED_YELLOW,
                     ModBlocks.LED_GREEN, ModBlocks.LED_BLUE, ModBlocks.LED_WHITE);
     public static final RegistryObject<BlockEntityType<Semiconductors.Bjt>> BJT =
-            reg("npn_transistor", Semiconductors.Bjt::new, ModBlocks.NPN_TRANSISTOR);
+            reg("npn_transistor", Semiconductors.Bjt::new, ModBlocks.NPN_TRANSISTOR, ModBlocks.PNP_TRANSISTOR);
     public static final RegistryObject<BlockEntityType<Semiconductors.Mosfet>> MOSFET =
-            reg("n_mosfet", Semiconductors.Mosfet::new, ModBlocks.N_MOSFET);
+            reg("n_mosfet", Semiconductors.Mosfet::new, ModBlocks.N_MOSFET, ModBlocks.P_MOSFET);
     public static final RegistryObject<BlockEntityType<Semiconductors.OpAmp>> OP_AMP =
             reg("op_amp", Semiconductors.OpAmp::new, ModBlocks.OP_AMP);
+    public static final RegistryObject<BlockEntityType<PassiveParts.Inductor>> INDUCTOR =
+            reg("inductor", PassiveParts.Inductor::new, ModBlocks.INDUCTOR);
+    public static final RegistryObject<BlockEntityType<PassiveParts.Photoresistor>> PHOTORESISTOR =
+            reg("photoresistor", PassiveParts.Photoresistor::new, ModBlocks.PHOTORESISTOR);
+    public static final RegistryObject<BlockEntityType<Semiconductors.Zener>> ZENER =
+            reg("zener_diode", Semiconductors.Zener::new, ModBlocks.ZENER_DIODE);
+    public static final RegistryObject<BlockEntityType<Semiconductors.Regulator>> REGULATOR =
+            reg("voltage_regulator", Semiconductors.Regulator::new, ModBlocks.VOLTAGE_REGULATOR);
+    @SuppressWarnings("unchecked")
+    public static final RegistryObject<BlockEntityType<Semiconductors.LogicGate>> LOGIC_GATE =
+            reg("logic_gate", Semiconductors.LogicGate::new, ModBlocks.LOGIC_NOT, ModBlocks.LOGIC_AND, ModBlocks.LOGIC_OR,
+                    ModBlocks.LOGIC_NAND, ModBlocks.LOGIC_NOR, ModBlocks.LOGIC_XOR);
     public static final RegistryObject<BlockEntityType<Sources.Battery>> BATTERY =
             reg("battery", Sources.Battery::new, ModBlocks.BATTERY);
     public static final RegistryObject<BlockEntityType<Sources.Solar>> SOLAR =

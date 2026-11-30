@@ -36,7 +36,7 @@ public final class Showcase {
         ServerLevel level = player.serverLevel();
         BlockPos o = new BlockPos(0, 100, 0);
         // platform
-        for (int x = -2; x <= 14; x++) for (int z = -2; z <= 15; z++) {
+        for (int x = -2; x <= 14; x++) for (int z = -2; z <= 19; z++) {
             level.setBlock(o.offset(x, -1, z), Blocks.SMOOTH_STONE.defaultBlockState(), Block.UPDATE_ALL);
             for (int y = 0; y < 4; y++) level.setBlock(o.offset(x, y, z), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
         }
@@ -87,7 +87,11 @@ public final class Showcase {
         Block[] gallery = {ModBlocks.CAPACITOR.get(), ModBlocks.DIODE.get(), ModBlocks.N_MOSFET.get(), ModBlocks.OP_AMP.get(),
                 ModBlocks.POTENTIOMETER.get(), ModBlocks.FUSE.get(), ModBlocks.RELAY.get(), ModBlocks.BUZZER.get(),
                 ModBlocks.SOLAR_CELL.get(), ModBlocks.LED_YELLOW.get(), ModBlocks.LED_WHITE.get(), ModBlocks.REDSTONE_INPUT.get(),
-                ModBlocks.REDSTONE_OUTPUT.get(), ModBlocks.GROUND.get(), ModBlocks.WIRE_CROSSOVER.get(), ModBlocks.BURNT_COMPONENT.get()};
+                ModBlocks.REDSTONE_OUTPUT.get(), ModBlocks.GROUND.get(), ModBlocks.WIRE_CROSSOVER.get(), ModBlocks.BURNT_COMPONENT.get(),
+                ModBlocks.ZENER_DIODE.get(), ModBlocks.INDUCTOR.get(), ModBlocks.PNP_TRANSISTOR.get(), ModBlocks.P_MOSFET.get(),
+                ModBlocks.VOLTAGE_REGULATOR.get(), ModBlocks.PHOTORESISTOR.get(), ModBlocks.PUSH_BUTTON.get(), ModBlocks.LOGIC_NOT.get(),
+                ModBlocks.LOGIC_AND.get(), ModBlocks.LOGIC_OR.get(), ModBlocks.LOGIC_NAND.get(), ModBlocks.LOGIC_NOR.get(),
+                ModBlocks.LOGIC_XOR.get()};
         for (int i = 0; i < gallery.length; i++) part(level, o.offset(i % 8 * 2 - 1, 0, 11 + i / 8 * 2), gallery[i], Direction.NORTH, be -> { });
         level.setBlock(o.offset(14, 0, 11), ModBlocks.SOLDERING_STATION.get().defaultBlockState(), Block.UPDATE_ALL);
         level.setBlock(o.offset(14, 0, 13), ModBlocks.ELECTRONICS_WORKBENCH.get().defaultBlockState(), Block.UPDATE_ALL);

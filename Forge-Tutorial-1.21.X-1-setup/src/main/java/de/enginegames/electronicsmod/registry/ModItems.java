@@ -54,7 +54,9 @@ public final class ModItems {
             "resistor", ValueSeries.RESISTOR,
             "capacitor", ValueSeries.CAPACITOR,
             "potentiometer", ValueSeries.POTENTIOMETER,
-            "fuse", ValueSeries.FUSE);
+            "fuse", ValueSeries.FUSE,
+            "zener_diode", ValueSeries.ZENER,
+            "inductor", ValueSeries.INDUCTOR);
 
     static {
         for (RegistryObject<? extends Block> b : ModBlocks.ELECTRICAL) {

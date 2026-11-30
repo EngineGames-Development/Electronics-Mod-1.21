@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "SRS",
+    "WWW"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "S": {
+      "item": "electronicsmod:silicon_wafer"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "W": {
+      "item": "electronicsmod:copper_wire"
+    }
+  },
+  "result": {
+    "id": "electronicsmod:voltage_regulator",
+    "count": 1
+  }
+}

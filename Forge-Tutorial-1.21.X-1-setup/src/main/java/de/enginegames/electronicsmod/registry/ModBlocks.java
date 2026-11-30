@@ -6,6 +6,8 @@ import de.enginegames.electronicsmod.block.ComponentBlock;
 import de.enginegames.electronicsmod.block.CrossoverBlock;
 import de.enginegames.electronicsmod.block.LedBlock;
 import de.enginegames.electronicsmod.block.LedColor;
+import de.enginegames.electronicsmod.block.LogicGateBlock;
+import de.enginegames.electronicsmod.sim.LogicGateElement;
 import de.enginegames.electronicsmod.block.Layout;
 import de.enginegames.electronicsmod.block.SolderingStationBlock;
 import de.enginegames.electronicsmod.block.StatefulComponentBlock;
@@ -57,10 +59,18 @@ public final class ModBlocks {
             () -> new StatefulComponentBlock.Powered(part(), Layout.TWO, false, false, ModBlockEntities.SWITCH, "pin", "pin"));
     public static final RegistryObject<Block> RELAY = electrical("relay",
             () -> new StatefulComponentBlock.Powered(part(), Layout.TWO, false, false, ModBlockEntities.SWITCH, "pin", "pin"));
+    public static final RegistryObject<Block> PUSH_BUTTON = electrical("push_button",
+            () -> new StatefulComponentBlock.Powered(part(), Layout.TWO, false, false, ModBlockEntities.SWITCH, "pin", "pin"));
+    public static final RegistryObject<Block> INDUCTOR = electrical("inductor",
+            () -> new ComponentBlock(part(), Layout.TWO, true, false, ModBlockEntities.INDUCTOR, "pin", "pin"));
+    public static final RegistryObject<Block> PHOTORESISTOR = electrical("photoresistor",
+            () -> new ComponentBlock(part(), Layout.TWO, true, false, ModBlockEntities.PHOTORESISTOR, "pin", "pin"));
 
     // --- semiconductors ------------------------------------------------------------------
     public static final RegistryObject<Block> DIODE = electrical("diode",
             () -> new ComponentBlock(part(), Layout.TWO, true, false, ModBlockEntities.DIODE, "anode", "cathode"));
+    public static final RegistryObject<Block> ZENER_DIODE = electrical("zener_diode",
+            () -> new ComponentBlock(part(), Layout.TWO, true, false, ModBlockEntities.ZENER, "anode", "cathode"));
     public static final RegistryObject<Block> LED_RED = led(LedColor.RED);
     public static final RegistryObject<Block> LED_YELLOW = led(LedColor.YELLOW);
     public static final RegistryObject<Block> LED_GREEN = led(LedColor.GREEN);
@@ -70,8 +80,20 @@ public final class ModBlocks {
             () -> new ComponentBlock(part(), Layout.THREE, true, false, ModBlockEntities.BJT, "collector", "base", "emitter"));
     public static final RegistryObject<Block> N_MOSFET = electrical("n_mosfet",
             () -> new ComponentBlock(part(), Layout.THREE, true, false, ModBlockEntities.MOSFET, "drain", "gate", "source"));
+    public static final RegistryObject<Block> PNP_TRANSISTOR = electrical("pnp_transistor",
+            () -> new ComponentBlock(part(), Layout.THREE, true, false, ModBlockEntities.BJT, "collector", "base", "emitter"));
+    public static final RegistryObject<Block> P_MOSFET = electrical("p_mosfet",
+            () -> new ComponentBlock(part(), Layout.THREE, true, false, ModBlockEntities.MOSFET, "drain", "gate", "source"));
     public static final RegistryObject<Block> OP_AMP = electrical("op_amp",
             () -> new ComponentBlock(part(), Layout.THREE, true, false, ModBlockEntities.OP_AMP, "output", "inverting", "non_inverting"));
+    public static final RegistryObject<Block> VOLTAGE_REGULATOR = electrical("voltage_regulator",
+            () -> new ComponentBlock(part(), Layout.THREE, true, false, ModBlockEntities.REGULATOR, "output", "ground", "input"));
+    public static final RegistryObject<Block> LOGIC_NOT = gate(LogicGateElement.Type.NOT);
+    public static final RegistryObject<Block> LOGIC_AND = gate(LogicGateElement.Type.AND);
+    public static final RegistryObject<Block> LOGIC_OR = gate(LogicGateElement.Type.OR);
+    public static final RegistryObject<Block> LOGIC_NAND = gate(LogicGateElement.Type.NAND);
+    public static final RegistryObject<Block> LOGIC_NOR = gate(LogicGateElement.Type.NOR);
+    public static final RegistryObject<Block> LOGIC_XOR = gate(LogicGateElement.Type.XOR);
 
     // --- sources & loads -----------------------------------------------------------------
     public static final RegistryObject<Block> BATTERY = electrical("battery",
@@ -118,6 +140,10 @@ public final class ModBlocks {
         RegistryObject<Block> ro = BLOCKS.register(name, s);
         ELECTRICAL.add(ro);
         return ro;
+    }
+
+    private static RegistryObject<Block> gate(LogicGateElement.Type t) {
+        return electrical("logic_" + t.name().toLowerCase(java.util.Locale.ROOT), () -> new LogicGateBlock(part(), t));
     }
 
     private static RegistryObject<Block> led(LedColor c) {

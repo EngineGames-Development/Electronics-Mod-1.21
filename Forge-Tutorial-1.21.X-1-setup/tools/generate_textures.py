@@ -301,6 +301,58 @@ border(img, 0xC9D3D8, 0.8)
 rect(img, 3, 3, 12, 12, shade(rgb(0xC9D3D8), 1.05))
 save(img, BLOCK, "tin_block")
 
+# ---------------------------------------------------------------- components added later
+img = new()
+for y in range(16):
+    for x in range(16):
+        img.putpixel((x, y), shade(rgb(0xE8752A), 1 + 0.06 * ((x * 7 + y * 3) % 5 - 2) / 2)[:3] + (235,))
+save(img, BLOCK, "zener_body")
+save(noise(new(), 0x3A3A40, 0.08, 90), BLOCK, "ferrite")
+img = noise(new(), 0xD3B98A, 0.05, 91)
+for x in range(16):
+    y = 4 + (x % 8 if x % 8 < 4 else 8 - x % 8) * 2
+    rect(img, x, y, x, y + 1, 0xC0391B)
+border(img, 0xD3B98A, 0.75)
+save(img, BLOCK, "ldr_top")
+img = noise(new(), 0xB8BEC6, 0.04, 92)
+for x in range(0, 16, 3):
+    rect(img, x, 0, x, 15, 0x7E848C)
+save(img, BLOCK, "heatsink")
+save(noise(new(), 0xD02424, 0.05, 93), BLOCK, "button_red")
+
+FONT = {
+    "A": ["010", "101", "111", "101", "101"], "N": ["101", "111", "111", "111", "101"],
+    "D": ["110", "101", "101", "101", "110"], "O": ["010", "101", "101", "101", "010"],
+    "R": ["110", "101", "110", "101", "101"], "X": ["101", "101", "010", "101", "101"],
+    "T": ["111", "010", "010", "010", "010"], "P": ["110", "101", "110", "100", "100"],
+    "-": ["000", "000", "111", "000", "000"], "5": ["111", "100", "110", "001", "110"],
+    "V": ["101", "101", "101", "101", "010"],
+}
+
+
+def label(img, text, y0, color):
+    w = len(text) * 4 - 1
+    x0 = (16 - w) // 2
+    for i, ch in enumerate(text):
+        for dy, row in enumerate(FONT[ch]):
+            for dx, bit in enumerate(row):
+                if bit == "1":
+                    img.putpixel((x0 + i * 4 + dx, y0 + dy), rgb(color))
+
+
+def chip(name, text, color=0xE6E6E6):
+    img = noise(new(), 0x1E1E20, 0.06, 94)
+    rect(img, 1, 1, 2, 2, 0x5A5A5E)
+    label(img, text, 6, color)
+    save(img, BLOCK, name)
+
+
+for g in ("NOT", "AND", "OR", "NAND", "NOR", "XOR"):
+    chip("gate_" + g.lower(), g, 0x9CE6FF)
+chip("pnp_top", "PNP")
+chip("pmos_top", "P", 0xFFB347)
+chip("regulator_top", "5V", 0xFFE070)
+
 # ---------------------------------------------------------------- items
 def item(name, draw):
     img = new()

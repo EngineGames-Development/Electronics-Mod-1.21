@@ -1,0 +1,660 @@
+{
+  "credit": "Built in Blender with tools/blender/build_models.py",
+  "ambientocclusion": false,
+  "textures": {
+    "core": "electronicsmod:block/ferrite",
+    "copper": "electronicsmod:block/copper",
+    "lead": "electronicsmod:block/lead",
+    "particle": "electronicsmod:block/ferrite"
+  },
+  "elements": [
+    {
+      "name": "inductor.00",
+      "from": [
+        7.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        9.0,
+        1.0,
+        16.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "north": {
+          "uv": [
+            7.0,
+            15.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "south": {
+          "uv": [
+            7.0,
+            15.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            15.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            15.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#lead"
+        }
+      }
+    },
+    {
+      "name": "inductor.01",
+      "from": [
+        6.5,
+        0.5,
+        3.0
+      ],
+      "to": [
+        9.5,
+        3.5,
+        13.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            6.5,
+            3.0,
+            9.5,
+            13.0
+          ],
+          "texture": "#core"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            3.0,
+            9.5,
+            13.0
+          ],
+          "texture": "#core"
+        },
+        "north": {
+          "uv": [
+            6.5,
+            12.5,
+            9.5,
+            15.5
+          ],
+          "texture": "#core"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            12.5,
+            9.5,
+            15.5
+          ],
+          "texture": "#core"
+        },
+        "west": {
+          "uv": [
+            3.0,
+            12.5,
+            13.0,
+            15.5
+          ],
+          "texture": "#core"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            12.5,
+            13.0,
+            15.5
+          ],
+          "texture": "#core"
+        }
+      }
+    },
+    {
+      "name": "inductor.02",
+      "from": [
+        5.5,
+        0.0,
+        4.0
+      ],
+      "to": [
+        10.5,
+        4.5,
+        5.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5.5,
+            11.0,
+            10.5,
+            12.0
+          ],
+          "texture": "#copper"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            4.0,
+            10.5,
+            5.0
+          ],
+          "texture": "#copper"
+        },
+        "north": {
+          "uv": [
+            5.5,
+            11.5,
+            10.5,
+            16.0
+          ],
+          "texture": "#copper"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            11.5,
+            10.5,
+            16.0
+          ],
+          "texture": "#copper"
+        },
+        "west": {
+          "uv": [
+            4.0,
+            11.5,
+            5.0,
+            16.0
+          ],
+          "texture": "#copper"
+        },
+        "east": {
+          "uv": [
+            11.0,
+            11.5,
+            12.0,
+            16.0
+          ],
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "inductor.03",
+      "from": [
+        5.5,
+        0.0,
+        5.5
+      ],
+      "to": [
+        10.5,
+        4.5,
+        6.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5.5,
+            9.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#copper"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            6.5
+          ],
+          "texture": "#copper"
+        },
+        "north": {
+          "uv": [
+            5.5,
+            11.5,
+            10.5,
+            16.0
+          ],
+          "texture": "#copper"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            11.5,
+            10.5,
+            16.0
+          ],
+          "texture": "#copper"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            11.5,
+            6.5,
+            16.0
+          ],
+          "texture": "#copper"
+        },
+        "east": {
+          "uv": [
+            9.5,
+            11.5,
+            10.5,
+            16.0
+          ],
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "inductor.04",
+      "from": [
+        5.5,
+        0.0,
+        7.0
+      ],
+      "to": [
+        10.5,
+        4.5,
+        8.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5.5,
+            8.0,
+            10.5,
+            9.0
+          ],
+          "texture": "#copper"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            7.0,
+            10.5,
+            8.0
+          ],
+          "texture": "#copper"
+        },
+        "north": {
+          "uv": [
+            5.5,
+            11.5,
+            10.5,
+            16.0
+          ],
+          "texture": "#copper"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            11.5,
+            10.5,
+            16.0
+          ],
+          "texture": "#copper"
+        },
+        "west": {
+          "uv": [
+            7.0,
+            11.5,
+            8.0,
+            16.0
+          ],
+          "texture": "#copper"
+        },
+        "east": {
+          "uv": [
+            8.0,
+            11.5,
+            9.0,
+            16.0
+          ],
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "inductor.05",
+      "from": [
+        5.5,
+        0.0,
+        8.5
+      ],
+      "to": [
+        10.5,
+        4.5,
+        9.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5.5,
+            6.5,
+            10.5,
+            7.5
+          ],
+          "texture": "#copper"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            8.5,
+            10.5,
+            9.5
+          ],
+          "texture": "#copper"
+        },
+        "north": {
+          "uv": [
+            5.5,
+            11.5,
+            10.5,
+            16.0
+          ],
+          "texture": "#copper"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            11.5,
+            10.5,
+            16.0
+          ],
+          "texture": "#copper"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            11.5,
+            9.5,
+            16.0
+          ],
+          "texture": "#copper"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            11.5,
+            7.5,
+            16.0
+          ],
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "inductor.06",
+      "from": [
+        5.5,
+        0.0,
+        10.0
+      ],
+      "to": [
+        10.5,
+        4.5,
+        11.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5.5,
+            5.0,
+            10.5,
+            6.0
+          ],
+          "texture": "#copper"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            10.0,
+            10.5,
+            11.0
+          ],
+          "texture": "#copper"
+        },
+        "north": {
+          "uv": [
+            5.5,
+            11.5,
+            10.5,
+            16.0
+          ],
+          "texture": "#copper"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            11.5,
+            10.5,
+            16.0
+          ],
+          "texture": "#copper"
+        },
+        "west": {
+          "uv": [
+            10.0,
+            11.5,
+            11.0,
+            16.0
+          ],
+          "texture": "#copper"
+        },
+        "east": {
+          "uv": [
+            5.0,
+            11.5,
+            6.0,
+            16.0
+          ],
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "inductor.07",
+      "from": [
+        5.5,
+        0.0,
+        11.5
+      ],
+      "to": [
+        10.5,
+        4.5,
+        12.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5.5,
+            3.5,
+            10.5,
+            4.5
+          ],
+          "texture": "#copper"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            11.5,
+            10.5,
+            12.5
+          ],
+          "texture": "#copper"
+        },
+        "north": {
+          "uv": [
+            5.5,
+            11.5,
+            10.5,
+            16.0
+          ],
+          "texture": "#copper"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            11.5,
+            10.5,
+            16.0
+          ],
+          "texture": "#copper"
+        },
+        "west": {
+          "uv": [
+            11.5,
+            11.5,
+            12.5,
+            16.0
+          ],
+          "texture": "#copper"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            11.5,
+            4.5,
+            16.0
+          ],
+          "texture": "#copper"
+        }
+      }
+    }
+  ],
+  "parent": "minecraft:block/block",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        -3
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        2
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    }
+  }
+}

@@ -1,0 +1,850 @@
+{
+  "credit": "Built in Blender with tools/blender/build_models.py",
+  "ambientocclusion": false,
+  "textures": {
+    "body": "electronicsmod:block/black_plastic",
+    "top": "electronicsmod:block/regulator_top",
+    "sink": "electronicsmod:block/heatsink",
+    "lead": "electronicsmod:block/lead",
+    "particle": "electronicsmod:block/black_plastic"
+  },
+  "elements": [
+    {
+      "name": "voltage_regulator.00",
+      "from": [
+        7.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        9.0,
+        1.0,
+        4.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            7.0,
+            0.0,
+            9.0,
+            4.0
+          ],
+          "texture": "#lead"
+        },
+        "north": {
+          "uv": [
+            7.0,
+            15.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "south": {
+          "uv": [
+            7.0,
+            15.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            15.0,
+            4.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "east": {
+          "uv": [
+            12.0,
+            15.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#lead"
+        }
+      }
+    },
+    {
+      "name": "voltage_regulator.01",
+      "from": [
+        0.0,
+        0.0,
+        7.0
+      ],
+      "to": [
+        4.0,
+        1.0,
+        9.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.0,
+            7.0,
+            4.0,
+            9.0
+          ],
+          "texture": "#lead"
+        },
+        "north": {
+          "uv": [
+            12.0,
+            15.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            15.0,
+            4.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "west": {
+          "uv": [
+            7.0,
+            15.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "east": {
+          "uv": [
+            7.0,
+            15.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        }
+      }
+    },
+    {
+      "name": "voltage_regulator.02",
+      "from": [
+        7.0,
+        0.0,
+        13.0
+      ],
+      "to": [
+        9.0,
+        1.0,
+        16.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            7.0,
+            13.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "north": {
+          "uv": [
+            7.0,
+            15.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "south": {
+          "uv": [
+            7.0,
+            15.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "west": {
+          "uv": [
+            13.0,
+            15.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#lead"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            15.0,
+            3.0,
+            16.0
+          ],
+          "texture": "#lead"
+        }
+      }
+    },
+    {
+      "name": "voltage_regulator.03",
+      "from": [
+        4.0,
+        0.0,
+        4.0
+      ],
+      "to": [
+        12.0,
+        3.5,
+        9.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            4.0,
+            6.5,
+            12.0,
+            12.0
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            4.0,
+            4.0,
+            12.0,
+            9.5
+          ],
+          "texture": "#top"
+        },
+        "north": {
+          "uv": [
+            4.0,
+            12.5,
+            12.0,
+            16.0
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            4.0,
+            12.5,
+            12.0,
+            16.0
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            4.0,
+            12.5,
+            9.5,
+            16.0
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            12.5,
+            12.0,
+            16.0
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "voltage_regulator.04",
+      "from": [
+        3.0,
+        0.0,
+        9.5
+      ],
+      "to": [
+        13.0,
+        7.0,
+        10.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            3.0,
+            5.5,
+            13.0,
+            6.5
+          ],
+          "texture": "#sink"
+        },
+        "up": {
+          "uv": [
+            3.0,
+            9.5,
+            13.0,
+            10.5
+          ],
+          "texture": "#sink"
+        },
+        "north": {
+          "uv": [
+            3.0,
+            9.0,
+            13.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "south": {
+          "uv": [
+            3.0,
+            9.0,
+            13.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "west": {
+          "uv": [
+            9.5,
+            9.0,
+            10.5,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            9.0,
+            6.5,
+            16.0
+          ],
+          "texture": "#sink"
+        }
+      }
+    },
+    {
+      "name": "voltage_regulator.05",
+      "from": [
+        3.0,
+        0.0,
+        10.5
+      ],
+      "to": [
+        4.0,
+        7.0,
+        13.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            3.0,
+            3.0,
+            4.0,
+            5.5
+          ],
+          "texture": "#sink"
+        },
+        "up": {
+          "uv": [
+            3.0,
+            10.5,
+            4.0,
+            13.0
+          ],
+          "texture": "#sink"
+        },
+        "north": {
+          "uv": [
+            12.0,
+            9.0,
+            13.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "south": {
+          "uv": [
+            3.0,
+            9.0,
+            4.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            9.0,
+            13.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            9.0,
+            5.5,
+            16.0
+          ],
+          "texture": "#sink"
+        }
+      }
+    },
+    {
+      "name": "voltage_regulator.06",
+      "from": [
+        5.0,
+        0.0,
+        10.5
+      ],
+      "to": [
+        6.0,
+        7.0,
+        13.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5.0,
+            3.0,
+            6.0,
+            5.5
+          ],
+          "texture": "#sink"
+        },
+        "up": {
+          "uv": [
+            5.0,
+            10.5,
+            6.0,
+            13.0
+          ],
+          "texture": "#sink"
+        },
+        "north": {
+          "uv": [
+            10.0,
+            9.0,
+            11.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "south": {
+          "uv": [
+            5.0,
+            9.0,
+            6.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            9.0,
+            13.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            9.0,
+            5.5,
+            16.0
+          ],
+          "texture": "#sink"
+        }
+      }
+    },
+    {
+      "name": "voltage_regulator.07",
+      "from": [
+        7.0,
+        0.0,
+        10.5
+      ],
+      "to": [
+        8.0,
+        7.0,
+        13.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            7.0,
+            3.0,
+            8.0,
+            5.5
+          ],
+          "texture": "#sink"
+        },
+        "up": {
+          "uv": [
+            7.0,
+            10.5,
+            8.0,
+            13.0
+          ],
+          "texture": "#sink"
+        },
+        "north": {
+          "uv": [
+            8.0,
+            9.0,
+            9.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "south": {
+          "uv": [
+            7.0,
+            9.0,
+            8.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            9.0,
+            13.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            9.0,
+            5.5,
+            16.0
+          ],
+          "texture": "#sink"
+        }
+      }
+    },
+    {
+      "name": "voltage_regulator.08",
+      "from": [
+        9.0,
+        0.0,
+        10.5
+      ],
+      "to": [
+        10.0,
+        7.0,
+        13.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            9.0,
+            3.0,
+            10.0,
+            5.5
+          ],
+          "texture": "#sink"
+        },
+        "up": {
+          "uv": [
+            9.0,
+            10.5,
+            10.0,
+            13.0
+          ],
+          "texture": "#sink"
+        },
+        "north": {
+          "uv": [
+            6.0,
+            9.0,
+            7.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "south": {
+          "uv": [
+            9.0,
+            9.0,
+            10.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            9.0,
+            13.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            9.0,
+            5.5,
+            16.0
+          ],
+          "texture": "#sink"
+        }
+      }
+    },
+    {
+      "name": "voltage_regulator.09",
+      "from": [
+        11.0,
+        0.0,
+        10.5
+      ],
+      "to": [
+        12.0,
+        7.0,
+        13.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            11.0,
+            3.0,
+            12.0,
+            5.5
+          ],
+          "texture": "#sink"
+        },
+        "up": {
+          "uv": [
+            11.0,
+            10.5,
+            12.0,
+            13.0
+          ],
+          "texture": "#sink"
+        },
+        "north": {
+          "uv": [
+            4.0,
+            9.0,
+            5.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "south": {
+          "uv": [
+            11.0,
+            9.0,
+            12.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            9.0,
+            13.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            9.0,
+            5.5,
+            16.0
+          ],
+          "texture": "#sink"
+        }
+      }
+    },
+    {
+      "name": "voltage_regulator.10",
+      "from": [
+        12.0,
+        0.0,
+        10.5
+      ],
+      "to": [
+        13.0,
+        7.0,
+        13.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            12.0,
+            3.0,
+            13.0,
+            5.5
+          ],
+          "texture": "#sink"
+        },
+        "up": {
+          "uv": [
+            12.0,
+            10.5,
+            13.0,
+            13.0
+          ],
+          "texture": "#sink"
+        },
+        "north": {
+          "uv": [
+            3.0,
+            9.0,
+            4.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "south": {
+          "uv": [
+            12.0,
+            9.0,
+            13.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            9.0,
+            13.0,
+            16.0
+          ],
+          "texture": "#sink"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            9.0,
+            5.5,
+            16.0
+          ],
+          "texture": "#sink"
+        }
+      }
+    }
+  ],
+  "parent": "minecraft:block/block",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        -3
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        2
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    }
+  }
+}

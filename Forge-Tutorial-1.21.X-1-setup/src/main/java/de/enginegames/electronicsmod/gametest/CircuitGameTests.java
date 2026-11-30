@@ -182,4 +182,58 @@ public class CircuitGameTests {
             h.succeed();
         });
     }
+
+    /** 12 V power supply -> 7805 -> 100 Ohm load: the load must see 5 V. */
+    @GameTest(template = FLOOR, timeoutTicks = 60)
+    public static void voltageRegulatorGivesFiveVolts(GameTestHelper h) {
+        place(h, 3, 2, ModBlocks.POWER_SUPPLY.get(), Direction.SOUTH, true);
+        place(h, 4, 2, ModBlocks.VOLTAGE_REGULATOR.get(), Direction.EAST, true);
+        place(h, 5, 2, ModBlocks.RESISTOR.get(), Direction.EAST, true);
+        int[][] wires = {{2, 2}, {2, 1}, {3, 1}, {4, 1}, {5, 1}, {6, 1}, {6, 2}};
+        for (int[] w : wires) wire(h, w[0], w[1]);
+        h.runAfterDelay(1, () -> {
+            ComponentBlockEntity psu = h.getBlockEntity(new BlockPos(3, 1, 2));
+            psu.setValue(12);
+            ComponentBlockEntity r = h.getBlockEntity(new BlockPos(5, 1, 2));
+            r.setValue(100);
+        });
+        h.succeedWhen(() -> {
+            ComponentBlockEntity r = h.getBlockEntity(new BlockPos(5, 1, 2));
+            double v = Math.abs(r.measureVoltage());
+            if (Math.abs(v - 5.0) > 0.05) throw new GameTestAssertException("load voltage " + v);
+        });
+    }
+
+    /** 9 V -> 1 k -> zener 5.1 V (cathode towards plus): the zener clamps to 5.1 V. */
+    @GameTest(template = FLOOR, timeoutTicks = 60)
+    public static void zenerClamps(GameTestHelper h) {
+        place(h, 1, 2, ModBlocks.BATTERY.get(), Direction.EAST, true);
+        place(h, 2, 2, ModBlocks.RESISTOR.get(), Direction.EAST, true);
+        place(h, 3, 2, ModBlocks.ZENER_DIODE.get(), Direction.EAST, true);
+        wire(h, 4, 2);
+        for (int x = 0; x <= 4; x++) wire(h, x, 3);
+        wire(h, 0, 2);
+        h.succeedWhen(() -> {
+            ComponentBlockEntity z = h.getBlockEntity(new BlockPos(3, 1, 2));
+            double v = Math.abs(z.measureVoltage());
+            if (Math.abs(v - 5.1) > 0.1) throw new GameTestAssertException("zener voltage " + v);
+        });
+    }
+
+    /** NOT gate with grounded input drives an LED through a resistor. */
+    @GameTest(template = FLOOR, timeoutTicks = 60)
+    public static void notGateDrivesLed(GameTestHelper h) {
+        place(h, 1, 2, ModBlocks.GROUND.get(), Direction.NORTH, true);
+        place(h, 2, 2, ModBlocks.LOGIC_NOT.get(), Direction.EAST, true);
+        place(h, 3, 2, ModBlocks.RESISTOR.get(), Direction.EAST, true);
+        place(h, 4, 2, ModBlocks.LED_RED.get(), Direction.WEST, true);
+        place(h, 5, 2, ModBlocks.GROUND.get(), Direction.NORTH, true);
+        h.runAfterDelay(1, () -> {
+            ComponentBlockEntity r = h.getBlockEntity(new BlockPos(3, 1, 2));
+            r.setValue(330);
+        });
+        h.succeedWhen(() -> {
+            if (light(h, 4, 2) <= 0) throw new GameTestAssertException("LED behind NOT gate should light");
+        });
+    }
 }

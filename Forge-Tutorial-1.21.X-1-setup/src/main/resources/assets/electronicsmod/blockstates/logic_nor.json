@@ -1,0 +1,80 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "electronicsmod:block/logic_nor",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "soldered": "true"
+      },
+      "apply": {
+        "model": "electronicsmod:block/solder_three",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "electronicsmod:block/logic_nor",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "soldered": "true"
+      },
+      "apply": {
+        "model": "electronicsmod:block/solder_three",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "electronicsmod:block/logic_nor",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "soldered": "true"
+      },
+      "apply": {
+        "model": "electronicsmod:block/solder_three",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "electronicsmod:block/logic_nor",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "soldered": "true"
+      },
+      "apply": {
+        "model": "electronicsmod:block/solder_three",
+        "y": 270
+      }
+    }
+  ]
+}

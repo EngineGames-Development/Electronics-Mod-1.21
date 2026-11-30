@@ -12,6 +12,8 @@ public final class ValueSeries {
     public static final ValueSeries RESISTOR = decades(E12, 0, 7, "Ω", 1000);
     public static final ValueSeries CAPACITOR = decades(E6, -9, -2, "F", 100e-6);
     public static final ValueSeries POTENTIOMETER = decades(E3, 2, 7, "Ω", 10_000);
+    public static final ValueSeries ZENER = new ValueSeries(new double[]{2.7, 3.3, 3.9, 4.7, 5.1, 5.6, 6.2, 6.8, 8.2, 9.1, 10, 12, 15}, 4, "V", 5.1);
+    public static final ValueSeries INDUCTOR = decades(E6, -3, 1, "H", 1.0);
     public static final ValueSeries FUSE = new ValueSeries(new double[]{0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10}, 2, "A", 1);
 
     private final double[] values;

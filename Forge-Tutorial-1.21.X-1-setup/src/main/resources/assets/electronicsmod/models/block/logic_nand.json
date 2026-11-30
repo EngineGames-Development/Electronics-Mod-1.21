@@ -1,0 +1,6 @@
+{
+  "parent": "electronicsmod:block/logic_gate_three",
+  "textures": {
+    "label": "electronicsmod:block/gate_nand"
+  }
+}

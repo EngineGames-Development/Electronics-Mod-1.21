@@ -8,6 +8,7 @@ package de.enginegames.electronicsmod.sim;
 public class BjtElement extends SimElement {
     public enum Mode { OFF, ACTIVE, SATURATED }
 
+    private final boolean pnp;
     private final double beta;
     private final double vbe;
     private final double rbe;
@@ -21,6 +22,12 @@ public class BjtElement extends SimElement {
     private double vbeNow;
 
     public BjtElement(double beta) {
+        this(beta, false);
+    }
+
+    /** @param pnp true for a PNP transistor (all voltages and currents mirrored) */
+    public BjtElement(double beta, boolean pnp) {
+        this.pnp = pnp;
         this.beta = beta;
         this.vbe = 0.65;
         this.rbe = 25.0;
@@ -57,19 +64,23 @@ public class BjtElement extends SimElement {
     @Override
     public void stamp(MnaSystem sys, double dt) {
         int c = n(0), b = n(1), e = n(2);
-        DiodeElement.stampDiode(sys, b, e, beOn, vbe, rbe);
+        // for PNP the junction and the collector current point the other way
+        if (pnp) DiodeElement.stampDiode(sys, e, b, beOn, vbe, rbe);
+        else DiodeElement.stampDiode(sys, b, e, beOn, vbe, rbe);
         sys.conductance(c, e, DiodeElement.G_OFF);
+        int from = pnp ? e : c, to = pnp ? c : e;
         switch (mode) {
             case ACTIVE -> {
                 double g = 1.0 / rbe;
                 double gm = beta * g;
-                sys.vccs(c, e, b, e, gm);
-                sys.currentSource(c, e, -gm * vbe);
+                if (pnp) sys.vccs(from, to, e, b, gm);
+                else sys.vccs(from, to, b, e, gm);
+                sys.currentSource(from, to, -gm * vbe);
             }
             case SATURATED -> {
                 double g = 1.0 / rSat;
                 sys.conductance(c, e, g);
-                sys.currentSource(c, e, -g * vceSat);
+                sys.currentSource(from, to, -g * vceSat);
             }
             default -> {
             }
@@ -79,8 +90,9 @@ public class BjtElement extends SimElement {
     @Override
     public boolean updateState(double[] v) {
         double vc = v(v, 0), vb = v(v, 1), ve = v(v, 2);
-        double vbeNow = vb - ve;
-        double vceNow = vc - ve;
+        double sign = pnp ? -1 : 1;
+        double vbeNow = sign * (vb - ve);
+        double vceNow = sign * (vc - ve);
         boolean changed = false;
         if (!beOn && vbeNow > vbe + 1e-7) {
             beOn = true;
@@ -115,8 +127,9 @@ public class BjtElement extends SimElement {
     @Override
     public void commit(double[] v, double dt) {
         double vc = v(v, 0), vb = v(v, 1), ve = v(v, 2);
-        vbeNow = vb - ve;
-        vce = vc - ve;
+        double sign = pnp ? -1 : 1;
+        vbeNow = sign * (vb - ve);
+        vce = sign * (vc - ve);
         baseCurrent = beOn ? (vbeNow - vbe) / rbe : vbeNow * DiodeElement.G_OFF;
         collectorCurrent = switch (mode) {
             case ACTIVE -> beta * baseCurrent;
