@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "item": "electronicsmod:silica_blend"
-  },
+  "ingredient": "electronicsmod:silica_blend",
   "result": {
     "id": "electronicsmod:silicon"
   },

@@ -7,15 +7,9 @@
     "S  "
   ],
   "key": {
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "W": {
-      "item": "electronicsmod:copper_wire"
-    },
-    "S": {
-      "item": "minecraft:stick"
-    }
+    "I": "minecraft:iron_ingot",
+    "W": "electronicsmod:copper_wire",
+    "S": "minecraft:stick"
   },
   "result": {
     "id": "electronicsmod:soldering_iron",

@@ -1,13 +1,13 @@
 package de.enginegames.electronicsmod.block;
 
-import com.mojang.serialization.MapCodec;
 import de.enginegames.electronicsmod.circuit.CircuitManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -27,10 +27,6 @@ public class CrossoverBlock extends Block implements ElectricalBlock {
         this.ground = ground;
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return MapCodec.unit(this);
-    }
 
     @Override
     public int terminalAt(BlockState state, Direction side) {
@@ -60,7 +56,8 @@ public class CrossoverBlock extends Block implements ElectricalBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction dir, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction dir,
+                                      BlockPos neighborPos, BlockState neighbor, RandomSource random) {
         if (dir == Direction.DOWN && !canSurvive(state, level, pos)) return Blocks.AIR.defaultBlockState();
         return state;
     }
@@ -71,8 +68,8 @@ public class CrossoverBlock extends Block implements ElectricalBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
-        if (!state.is(newState.getBlock())) CircuitManager.markDirty(level, pos);
-        super.onRemove(state, level, pos, newState, moving);
+    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean moving) {
+        CircuitManager.markDirty(level, pos);
+        super.affectNeighborsAfterRemoval(state, level, pos, moving);
     }
 }

@@ -36,16 +36,16 @@ public class WorkbenchMenu extends AbstractContainerMenu {
     public WorkbenchMenu(int id, Inventory inv, ContainerLevelAccess access) {
         super(ModMenus.WORKBENCH.get(), id);
         this.access = access;
-        addSlot(new Slot(container, 0, 80, 47) {
+        addSlot(new Slot(container, 0, 80, 47, Slot.Section.INPUT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof ComponentBlockItem c && c.series() != null;
             }
         });
         for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 9; col++) addSlot(new Slot(inv, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+            for (int col = 0; col < 9; col++) addSlot(new Slot(inv, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, Slot.Section.INVENTORY));
         }
-        for (int col = 0; col < 9; col++) addSlot(new Slot(inv, col, 8 + col * 18, 142));
+        for (int col = 0; col < 9; col++) addSlot(new Slot(inv, col, 8 + col * 18, 142, Slot.Section.HOTBAR));
     }
 
     public ItemStack input() {

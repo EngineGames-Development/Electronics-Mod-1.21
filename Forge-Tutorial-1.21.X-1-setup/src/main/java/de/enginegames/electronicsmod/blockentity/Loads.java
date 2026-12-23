@@ -8,8 +8,8 @@ import de.enginegames.electronicsmod.sim.ResistorElement;
 import de.enginegames.electronicsmod.sim.SimElement;
 import de.enginegames.electronicsmod.util.Units;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -122,7 +122,7 @@ public final class Loads {
         public void onUse(Player player, boolean sneaking) {
             ammeter = !ammeter;
             if (level != null) level.playSound(null, worldPosition, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.3f, 1.2f);
-            player.displayClientMessage(Component.translatable(ammeter ? "message.electronicsmod.meter_ammeter" : "message.electronicsmod.meter_voltmeter"), true);
+            player.sendOverlayMessage(Component.translatable(ammeter ? "message.electronicsmod.meter_ammeter" : "message.electronicsmod.meter_voltmeter"));
             sync();
         }
 
@@ -136,17 +136,17 @@ public final class Loads {
         }
 
         @Override
-        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider r) {
-            super.saveAdditional(tag, r);
+        protected void saveAdditional(ValueOutput tag) {
+            super.saveAdditional(tag);
             tag.putBoolean("amp", ammeter);
             tag.putDouble("reading", reading);
         }
 
         @Override
-        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
-            ammeter = tag.getBoolean("amp");
-            reading = clamp(tag.getDouble("reading"), -1e9, 1e9, 0);
-            super.loadAdditional(tag, r);
+        protected void loadAdditional(ValueInput tag) {
+            ammeter = tag.getBooleanOr("amp", false);
+            reading = clamp(tag.getDoubleOr("reading", 0), -1e9, 1e9, 0);
+            super.loadAdditional(tag);
         }
     }
 
@@ -253,17 +253,17 @@ public final class Loads {
         }
 
         @Override
-        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider r) {
-            super.saveAdditional(tag, r);
+        protected void saveAdditional(ValueOutput tag) {
+            super.saveAdditional(tag);
             tag.putInt("tb", timebase);
             tag.putInt("vdiv", vdiv);
         }
 
         @Override
-        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
-            timebase = Math.max(0, Math.min(TIMEBASE_TICKS.length - 1, tag.getInt("tb")));
-            if (tag.contains("vdiv")) vdiv = Math.max(0, Math.min(VOLTS_PER_DIV.length - 1, tag.getInt("vdiv")));
-            super.loadAdditional(tag, r);
+        protected void loadAdditional(ValueInput tag) {
+            timebase = Math.max(0, Math.min(TIMEBASE_TICKS.length - 1, tag.getIntOr("tb", 0)));
+            vdiv = Math.max(0, Math.min(VOLTS_PER_DIV.length - 1, tag.getIntOr("vdiv", vdiv)));
+            super.loadAdditional(tag);
         }
     }
 }

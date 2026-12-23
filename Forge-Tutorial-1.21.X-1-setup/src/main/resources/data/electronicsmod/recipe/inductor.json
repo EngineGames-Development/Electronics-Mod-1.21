@@ -6,12 +6,8 @@
     "WIW"
   ],
   "key": {
-    "W": {
-      "item": "electronicsmod:copper_wire"
-    },
-    "I": {
-      "item": "minecraft:iron_ingot"
-    }
+    "W": "electronicsmod:copper_wire",
+    "I": "minecraft:iron_ingot"
   },
   "result": {
     "id": "electronicsmod:inductor",

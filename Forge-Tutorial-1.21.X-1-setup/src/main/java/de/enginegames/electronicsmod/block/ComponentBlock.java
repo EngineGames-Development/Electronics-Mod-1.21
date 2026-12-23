@@ -1,6 +1,5 @@
 package de.enginegames.electronicsmod.block;
 
-import com.mojang.serialization.MapCodec;
 import de.enginegames.electronicsmod.blockentity.ComponentBlockEntity;
 import de.enginegames.electronicsmod.circuit.CircuitManager;
 import de.enginegames.electronicsmod.item.ElectronicsTool;
@@ -8,14 +7,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -28,7 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -40,7 +39,7 @@ import java.util.function.Supplier;
  * or a full block instrument (power supply, oscilloscope, ...).
  */
 public class ComponentBlock extends BaseEntityBlock implements ElectricalBlock {
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty SOLDERED = BooleanProperty.create("soldered");
 
     protected static final VoxelShape FLOOR_SHAPE = Block.box(0, 0, 0, 16, 3, 16);
@@ -66,10 +65,6 @@ public class ComponentBlock extends BaseEntityBlock implements ElectricalBlock {
         return state;
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return MapCodec.unit(this);
-    }
 
     public Layout layout() {
         return layout;
@@ -120,9 +115,10 @@ public class ComponentBlock extends BaseEntityBlock implements ElectricalBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction dir, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction dir,
+                                      BlockPos neighborPos, BlockState neighbor, RandomSource random) {
         if (dir == Direction.DOWN && !canSurvive(state, level, pos)) return Blocks.AIR.defaultBlockState();
-        return super.updateShape(state, dir, neighbor, level, pos, neighborPos);
+        return super.updateShape(state, level, ticks, pos, dir, neighborPos, neighbor, random);
     }
 
     @Override
@@ -147,22 +143,22 @@ public class ComponentBlock extends BaseEntityBlock implements ElectricalBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
-        if (!state.is(newState.getBlock())) CircuitManager.markDirty(level, pos);
-        super.onRemove(state, level, pos, newState, moving);
+    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean moving) {
+        CircuitManager.markDirty(level, pos);
+        super.affectNeighborsAfterRemoval(state, level, pos, moving);
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (stack.getItem() instanceof ElectronicsTool) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (stack.getItem() instanceof ElectronicsTool) return InteractionResult.PASS;
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.getBlockEntity(pos) instanceof ComponentBlockEntity be && be.hasUseAction()) {
-            if (!level.isClientSide) be.onUse(player, player.isShiftKeyDown());
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            if (!level.isClientSide()) be.onUse(player, player.isShiftKeyDown());
+            return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
     }

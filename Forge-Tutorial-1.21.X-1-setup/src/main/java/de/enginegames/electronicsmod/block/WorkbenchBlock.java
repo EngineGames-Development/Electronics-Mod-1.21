@@ -1,6 +1,5 @@
 package de.enginegames.electronicsmod.block;
 
-import com.mojang.serialization.MapCodec;
 import de.enginegames.electronicsmod.menu.WorkbenchMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -19,17 +18,13 @@ public class WorkbenchBlock extends Block {
         super(props);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return simpleCodec(WorkbenchBlock::new);
-    }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             player.openMenu(new SimpleMenuProvider((id, inv, p) -> new WorkbenchMenu(id, inv, ContainerLevelAccess.create(level, pos)),
                     Component.translatable("container.electronicsmod.electronics_workbench")));
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 }
