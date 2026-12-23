@@ -48,7 +48,7 @@ dependencies {
     annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
 
     // Unit tests for the circuit simulator (pure Java, no Minecraft required)
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter:6.1.3'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
