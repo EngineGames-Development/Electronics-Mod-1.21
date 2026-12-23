@@ -1,6 +1,5 @@
 package de.enginegames.electronicsmod.dev;
 
-import de.enginegames.electronicsmod.ElectronicsMod;
 import de.enginegames.electronicsmod.block.ComponentBlock;
 import de.enginegames.electronicsmod.blockentity.ComponentBlockEntity;
 import de.enginegames.electronicsmod.registry.ModBlocks;
@@ -15,7 +14,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 import java.util.function.Consumer;
@@ -24,7 +23,7 @@ import java.util.function.Consumer;
  * Developer showcase: only active when the environment variable ELECTRONICSMOD_SHOWCASE is set.
  * Builds a few demo circuits next to the player when they join a world.
  */
-@Mod.EventBusSubscriber(modid = ElectronicsMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@Mod.EventBusSubscriber(modid = de.enginegames.electronicsmod.ElectronicsMod.MOD_ID)
 public final class Showcase {
     private Showcase() {
     }
@@ -33,7 +32,7 @@ public final class Showcase {
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         String mode = System.getenv("ELECTRONICSMOD_SHOWCASE");
         if (mode == null || !(event.getEntity() instanceof ServerPlayer player)) return;
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = (ServerLevel) player.level();
         BlockPos o = new BlockPos(0, 100, 0);
         // platform
         for (int x = -2; x <= 14; x++) for (int z = -2; z <= 19; z++) {
@@ -100,7 +99,6 @@ public final class Showcase {
         player.getInventory().add(new ItemStack(ModItems.MULTIMETER.get()));
         player.getInventory().add(new ItemStack(ModItems.SOLDERING_IRON.get()));
         player.getInventory().add(new ItemStack(ModItems.SCREWDRIVER.get()));
-        level.setDayTime(6000);
         double[] view = switch (mode) {
             case "gallery" -> new double[]{6.5, 4.5, 16.5, 180, 40};
             case "close" -> new double[]{2.5, 2.2, -1.5, 0, 45};
@@ -108,8 +106,9 @@ public final class Showcase {
         };
         player.getAbilities().flying = true;
         player.onUpdateAbilities();
-        level.getServer().tell(new net.minecraft.server.TickTask(level.getServer().getTickCount() + 40, () ->
-                player.teleportTo(level, o.getX() + view[0], o.getY() + view[1], o.getZ() + view[2], (float) view[3], (float) view[4])));
+        level.getServer().schedule(new net.minecraft.server.TickTask(level.getServer().getTickCount() + 40, () ->
+                player.teleportTo(level, o.getX() + view[0], o.getY() + view[1], o.getZ() + view[2], java.util.Set.of(),
+                        (float) view[3], (float) view[4], true)));
     }
 
     private static void wire(ServerLevel level, BlockPos p) {

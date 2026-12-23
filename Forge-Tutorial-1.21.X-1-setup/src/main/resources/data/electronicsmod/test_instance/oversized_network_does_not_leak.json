@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "electronicsmod:oversized_network_does_not_leak",
+  "environment": "minecraft:default",
+  "structure": "electronicsmod:test_floor",
+  "max_ticks": 120
+}

@@ -49,23 +49,24 @@ public class ComponentBlockItem extends BlockItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, TooltipContext ctx, net.minecraft.world.item.component.TooltipDisplay display,
+                                java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
         String id = getDescriptionId();
-        tooltip.add(Component.translatable(id + ".desc").withStyle(ChatFormatting.GRAY));
+        tooltip.accept(Component.translatable(id + ".desc").withStyle(ChatFormatting.GRAY));
         if (series != null && series.unit().equals("Ω") && id.endsWith("resistor")) {
             double v = value(stack);
-            tooltip.add(Component.translatable("tooltip.electronicsmod.color_code",
+            tooltip.accept(Component.translatable("tooltip.electronicsmod.color_code",
                     Component.translatable("color.electronicsmod." + ResistorColors.bandName(v, 0)),
                     Component.translatable("color.electronicsmod." + ResistorColors.bandName(v, 1)),
                     Component.translatable("color.electronicsmod." + ResistorColors.bandName(v, 2)),
                     Component.translatable("color.electronicsmod.gold")).withStyle(ChatFormatting.DARK_AQUA));
         }
         if (battery) {
-            tooltip.add(Component.translatable("tooltip.electronicsmod.charge", Math.round(value(stack) * 100)).withStyle(ChatFormatting.GREEN));
+            tooltip.accept(Component.translatable("tooltip.electronicsmod.charge", Math.round(value(stack) * 100)).withStyle(ChatFormatting.GREEN));
         }
-        tooltip.add(Component.translatable(id + ".pins").withStyle(ChatFormatting.YELLOW));
+        tooltip.accept(Component.translatable(id + ".pins").withStyle(ChatFormatting.YELLOW));
         if (series != null) {
-            tooltip.add(Component.translatable("tooltip.electronicsmod.programmable").withStyle(ChatFormatting.DARK_GRAY));
+            tooltip.accept(Component.translatable("tooltip.electronicsmod.programmable").withStyle(ChatFormatting.DARK_GRAY));
         }
     }
 

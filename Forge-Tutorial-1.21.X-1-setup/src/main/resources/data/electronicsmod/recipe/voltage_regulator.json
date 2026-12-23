@@ -7,18 +7,10 @@
     "WWW"
   ],
   "key": {
-    "N": {
-      "item": "minecraft:iron_nugget"
-    },
-    "S": {
-      "item": "electronicsmod:silicon_wafer"
-    },
-    "R": {
-      "item": "minecraft:redstone"
-    },
-    "W": {
-      "item": "electronicsmod:copper_wire"
-    }
+    "N": "minecraft:iron_nugget",
+    "S": "electronicsmod:silicon_wafer",
+    "R": "minecraft:redstone",
+    "W": "electronicsmod:copper_wire"
   },
   "result": {
     "id": "electronicsmod:voltage_regulator",

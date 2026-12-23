@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "electronicsmod:voltage_regulator_gives_five_volts",
+  "environment": "minecraft:default",
+  "structure": "electronicsmod:test_floor",
+  "max_ticks": 60
+}

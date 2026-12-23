@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:glass_pane"
-    },
-    {
-      "item": "electronicsmod:copper_wire"
-    },
-    {
-      "item": "minecraft:iron_nugget"
-    }
+    "minecraft:glass_pane",
+    "electronicsmod:copper_wire",
+    "minecraft:iron_nugget"
   ],
   "result": {
     "id": "electronicsmod:lamp",

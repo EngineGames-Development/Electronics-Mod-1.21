@@ -4,7 +4,8 @@ Guidance for Claude (and humans) working on this repository.
 
 ## Project
 
-Electronics Mod for **Minecraft 1.21 / Forge 51.0.32**, mod id `electronicsmod`, Java 21.
+Electronics Mod for **Minecraft 26.4.1 / Forge 68.0.1**, mod id `electronicsmod`, **Java 25**,
+Gradle 9.7.1, ForgeGradle 7. (Versions up to 0.2.0 targeted Minecraft 1.21 / Forge 51.)
 Real circuit simulation (Modified Nodal Analysis) with soldering, multimeter, lab power supply,
 function generator, oscilloscope, logic gates. The user is German-speaking: talk to them in German,
 keep code, comments and commit messages in English, and every player-facing text in **both**
@@ -22,11 +23,25 @@ cd Forge-Tutorial-1.21.X-1-setup
 python3 tools/generate_textures.py   # 16x16 pixel art -> textures/
 python3 tools/generate_data.py       # blockstates, item models, loot, recipes, tags, worldgen
 python3 tools/generate_lang.py       # en_us.json + de_de.json + handbook pages
+python3 tools/generate_gametests.py  # data-driven GameTest instances
 blender --background --python tools/blender/build_models.py   # 3D models -> models/block + previews
 ```
 
 After changing a generator script, re-run it and commit the script **and** its output. Never hand-edit
 generated JSON/PNG files. `run/` and `build/` are never committed.
+
+### 26.x API notes (things that differ from older tutorials)
+
+- Blocks/items need `Properties.setId(REGISTER.key(name))`; block items use `useBlockDescriptionPrefix()`.
+- Block entities save with `ValueInput`/`ValueOutput`; `onRemove` is gone (use `affectNeighborsAfterRemoval`).
+- EventBus 7: events have their own `BUS`; `RegisterColorHandlersEvent` is on the **default** bus,
+  `RegisterEvent` on the mod bus. Screens, block entity renderers and item tint sources are registered
+  into client registries (`ClientRegistries.*`) via `RegisterEvent`; never register the same object twice.
+- Renderers use render states (`extractRenderState` + `submit`); screens use `GuiGraphicsExtractor`.
+- GameTests: test functions go into `Registries.TEST_FUNCTION`, test instances are JSON in
+  `data/electronicsmod/test_instance` (`tools/generate_gametests.py`), excluded from the release jar.
+- Headless client in the cloud: install `libegl1 libegl-mesa0`, run under `xvfb-run` with
+  `SDL_VIDEO_FORCE_EGL=1`; send keys with plain `xdotool key` (SDL3 ignores `--window`).
 
 ## Architecture
 

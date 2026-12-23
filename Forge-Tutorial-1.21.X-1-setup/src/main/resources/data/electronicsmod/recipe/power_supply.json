@@ -7,21 +7,11 @@
     "IWI"
   ],
   "key": {
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "L": {
-      "item": "electronicsmod:lcd_display"
-    },
-    "P": {
-      "item": "electronicsmod:pcb"
-    },
-    "R": {
-      "item": "minecraft:redstone_block"
-    },
-    "W": {
-      "item": "electronicsmod:copper_wire"
-    }
+    "I": "minecraft:iron_ingot",
+    "L": "electronicsmod:lcd_display",
+    "P": "electronicsmod:pcb",
+    "R": "minecraft:redstone_block",
+    "W": "electronicsmod:copper_wire"
   },
   "result": {
     "id": "electronicsmod:power_supply",

@@ -8,10 +8,10 @@ import de.enginegames.electronicsmod.registry.ModBlocks;
 import de.enginegames.electronicsmod.registry.ModDataComponents;
 import de.enginegames.electronicsmod.sim.SimElement;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -76,11 +76,7 @@ public abstract class ComponentBlockEntity extends BlockEntity {
         return Math.max(min, Math.min(max, v));
     }
 
-    /** Only operators may write raw block entity data (e.g. via the block_entity_data component). */
-    @Override
-    public boolean onlyOpCanSetNbt() {
-        return true;
-    }
+
 
     public boolean isSoldered() {
         BlockState s = getBlockState();
@@ -219,7 +215,7 @@ public abstract class ComponentBlockEntity extends BlockEntity {
 
     public void sync() {
         setChanged();
-        if (level != null && !level.isClientSide) {
+        if (level != null && !level.isClientSide()) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
     }
@@ -229,34 +225,34 @@ public abstract class ComponentBlockEntity extends BlockEntity {
     @Override
     public void onLoad() {
         super.onLoad();
-        if (level != null && !level.isClientSide) CircuitManager.markDirty(level, worldPosition);
+        if (level != null && !level.isClientSide()) CircuitManager.markDirty(level, worldPosition);
     }
 
     @Override
     public void setRemoved() {
         super.setRemoved();
-        if (level != null && !level.isClientSide) CircuitManager.markDirty(level, worldPosition);
+        if (level != null && !level.isClientSide()) CircuitManager.markDirty(level, worldPosition);
     }
 
     // --- persistence --------------------------------------------------------------------
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(ValueOutput tag) {
+        super.saveAdditional(tag);
         tag.putDouble("value", value);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        if (tag.contains("value")) value = sanitizeValue(tag.getDouble("value"));
-        if (level != null && level.isClientSide) {
+    protected void loadAdditional(ValueInput tag) {
+        super.loadAdditional(tag);
+        value = sanitizeValue(tag.getDoubleOr("value", value));
+        if (level != null && level.isClientSide()) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_IMMEDIATE);
         }
     }
 
     @Override
-    protected void applyImplicitComponents(DataComponentInput input) {
+    protected void applyImplicitComponents(net.minecraft.core.component.DataComponentGetter input) {
         super.applyImplicitComponents(input);
         value = sanitizeValue(input.getOrDefault(ModDataComponents.VALUE.get(), defaultValue));
     }
@@ -268,12 +264,7 @@ public abstract class ComponentBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void removeComponentsFromTag(CompoundTag tag) {
-        tag.remove("value");
-    }
-
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return saveCustomOnly(registries);
     }
 

@@ -12,8 +12,8 @@ import de.enginegames.electronicsmod.sim.SimElement;
 import de.enginegames.electronicsmod.util.Units;
 import de.enginegames.electronicsmod.util.ValueSeries;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -96,7 +96,7 @@ public final class PassiveParts {
 
         @Override
         public void onUse(Player player, boolean sneaking) {
-            player.displayClientMessage(adjust(player, sneaking ? -1 : 1), true);
+            player.sendOverlayMessage(adjust(player, sneaking ? -1 : 1));
         }
 
         @Override
@@ -120,15 +120,15 @@ public final class PassiveParts {
         }
 
         @Override
-        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider r) {
-            super.saveAdditional(tag, r);
+        protected void saveAdditional(ValueOutput tag) {
+            super.saveAdditional(tag);
             tag.putDouble("pos", position);
         }
 
         @Override
-        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
-            super.loadAdditional(tag, r);
-            if (tag.contains("pos")) position = clamp(tag.getDouble("pos"), 0, 1, 0.5);
+        protected void loadAdditional(ValueInput tag) {
+            super.loadAdditional(tag);
+            position = clamp(tag.getDoubleOr("pos", position), 0, 1, 0.5);
         }
     }
 
@@ -170,15 +170,15 @@ public final class PassiveParts {
         }
 
         @Override
-        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider r) {
-            super.saveAdditional(tag, r);
+        protected void saveAdditional(ValueOutput tag) {
+            super.saveAdditional(tag);
             tag.putDouble("vc", el.getStoredVoltage());
         }
 
         @Override
-        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
-            super.loadAdditional(tag, r);
-            el.setStoredVoltage(clamp(tag.getDouble("vc"), -1000, 1000, 0));
+        protected void loadAdditional(ValueInput tag) {
+            super.loadAdditional(tag);
+            el.setStoredVoltage(clamp(tag.getDoubleOr("vc", 0), -1000, 1000, 0));
         }
     }
 
@@ -322,15 +322,15 @@ public final class PassiveParts {
         }
 
         @Override
-        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider r) {
-            super.saveAdditional(tag, r);
+        protected void saveAdditional(ValueOutput tag) {
+            super.saveAdditional(tag);
             tag.putDouble("il", el.getStoredCurrent());
         }
 
         @Override
-        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
-            super.loadAdditional(tag, r);
-            el.setStoredCurrent(clamp(tag.getDouble("il"), -1000, 1000, 0));
+        protected void loadAdditional(ValueInput tag) {
+            super.loadAdditional(tag);
+            el.setStoredCurrent(clamp(tag.getDoubleOr("il", 0), -1000, 1000, 0));
         }
     }
 

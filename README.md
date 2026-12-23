@@ -1,4 +1,4 @@
-# Electronics Mod (Minecraft 1.21, Forge)
+# Electronics Mod (Minecraft 26.4.1, Forge 68)
 
 Echte Elektronik in Minecraft: Widerstände, Kondensatoren, Dioden, LEDs, Transistoren, MOSFETs,
 Operationsverstärker – mit **Löten**, **Multimeter**, **Labornetzteil**, **Funktionsgenerator** und **Oszilloskop**.
@@ -24,7 +24,8 @@ Alle 3D-Modelle wurden in Blender gebaut (`tools/blender/electronics_models.blen
 ## Spielen
 
 1. Mod bauen: `cd Forge-Tutorial-1.21.X-1-setup && ./gradlew build`
-2. Die Datei `build/libs/electronicsmod-0.2.0.jar` in den `mods`-Ordner einer **Forge 1.21 (51.0.32+)**-Installation kopieren.
+2. Die Datei `build/libs/electronicsmod-0.3.0.jar` in den `mods`-Ordner einer **Forge 26.4.1 (68.0.1+)**-Installation kopieren.
+   (Bauen braucht Java 25.) Die Versionen bis 0.2.0 waren für Minecraft 1.21 / Forge 51.
 3. Oder direkt aus der Entwicklungsumgebung starten: `./gradlew runClient`
 
 Fertige JARs baut auch die GitHub-CI bei jedem Push (Artefakt `electronicsmod-jar`).

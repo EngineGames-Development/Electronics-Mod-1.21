@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0
+
+- **Ported to Minecraft 26.4.1 / Forge 68.0.1** (Java 25, Gradle 9.7.1, ForgeGradle 7). The 1.21 version
+  stays available in the git history (tag the commit before this change if you need it).
+- Gradle wrapper download is now verified with the official SHA-256 checksum.
+- Parchment mappings are no longer needed (Minecraft 26 ships without obfuscation).
+- Block entities save through the new ValueInput/ValueOutput API, displays use the new render-state
+  renderer, screens use the new GUI extraction API, GameTests use data-driven test instances.
+- Data files use the 26.x formats (string ingredients, loot `modifier`/`condition`, `worldgen/feature`,
+  item model definitions in `assets/electronicsmod/items`, common `c:` tags).
+
 ## 0.2.0
 
 - New components: zener diode, inductor, PNP transistor, P-channel MOSFET, 7805 voltage regulator,

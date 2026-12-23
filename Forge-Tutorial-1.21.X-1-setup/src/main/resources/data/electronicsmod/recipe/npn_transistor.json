@@ -6,12 +6,8 @@
     "WWW"
   ],
   "key": {
-    "S": {
-      "item": "electronicsmod:silicon_wafer"
-    },
-    "W": {
-      "item": "electronicsmod:copper_wire"
-    }
+    "S": "electronicsmod:silicon_wafer",
+    "W": "electronicsmod:copper_wire"
   },
   "result": {
     "id": "electronicsmod:npn_transistor",

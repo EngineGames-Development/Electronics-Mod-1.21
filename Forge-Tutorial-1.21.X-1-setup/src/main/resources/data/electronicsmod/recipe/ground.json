@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "electronicsmod:copper_wire"
-    },
-    {
-      "item": "minecraft:iron_ingot"
-    }
+    "electronicsmod:copper_wire",
+    "minecraft:iron_ingot"
   ],
   "result": {
     "id": "electronicsmod:ground",
