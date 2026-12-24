@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:book"
-    },
-    {
-      "item": "electronicsmod:copper_wire"
-    }
+    "minecraft:book",
+    "electronicsmod:copper_wire"
   ],
   "result": {
     "id": "minecraft:written_book",

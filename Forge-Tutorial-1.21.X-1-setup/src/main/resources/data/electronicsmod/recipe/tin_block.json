@@ -7,9 +7,7 @@
     "III"
   ],
   "key": {
-    "I": {
-      "item": "electronicsmod:tin_ingot"
-    }
+    "I": "electronicsmod:tin_ingot"
   },
   "result": {
     "id": "electronicsmod:tin_block",

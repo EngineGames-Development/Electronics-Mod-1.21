@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "electronicsmod:short_circuit_bypasses_led",
+  "environment": "minecraft:default",
+  "structure": "electronicsmod:test_floor",
+  "max_ticks": 40
+}

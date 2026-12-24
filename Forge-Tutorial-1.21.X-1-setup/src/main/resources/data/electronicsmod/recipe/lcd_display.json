@@ -6,15 +6,9 @@
     "RLR"
   ],
   "key": {
-    "G": {
-      "item": "minecraft:glass_pane"
-    },
-    "R": {
-      "item": "minecraft:redstone"
-    },
-    "L": {
-      "item": "minecraft:glowstone_dust"
-    }
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "L": "minecraft:glowstone_dust"
   },
   "result": {
     "id": "electronicsmod:lcd_display",

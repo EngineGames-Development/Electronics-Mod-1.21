@@ -23,16 +23,17 @@ public class ScrewdriverItem extends Item implements ElectronicsTool {
         if (!(ctx.getLevel().getBlockEntity(ctx.getClickedPos()) instanceof ComponentBlockEntity be)) return InteractionResult.PASS;
         Player player = ctx.getPlayer();
         if (player == null) return InteractionResult.PASS;
-        if (!ctx.getLevel().isClientSide) {
+        if (!ctx.getLevel().isClientSide()) {
             Component msg = be.adjust(player, player.isShiftKeyDown() ? -1 : 1);
             if (msg == null) msg = Component.translatable("message.electronicsmod.not_adjustable");
-            player.displayClientMessage(msg, true);
+            player.sendOverlayMessage(msg);
         }
-        return InteractionResult.sidedSuccess(ctx.getLevel().isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("item.electronicsmod.screwdriver.desc").withStyle(ChatFormatting.GRAY));
+    public void appendHoverText(ItemStack stack, TooltipContext ctx, net.minecraft.world.item.component.TooltipDisplay display,
+                                java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
+        tooltip.accept(Component.translatable("item.electronicsmod.screwdriver.desc").withStyle(ChatFormatting.GRAY));
     }
 }

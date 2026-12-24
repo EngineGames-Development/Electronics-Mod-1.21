@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:comparator"
-    },
-    {
-      "item": "electronicsmod:copper_wire"
-    },
-    {
-      "item": "electronicsmod:pcb"
-    }
+    "minecraft:comparator",
+    "electronicsmod:copper_wire",
+    "electronicsmod:pcb"
   ],
   "result": {
     "id": "electronicsmod:redstone_output",

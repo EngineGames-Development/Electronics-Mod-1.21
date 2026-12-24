@@ -35,11 +35,11 @@ public final class ModItems {
 
     // tools
     public static final RegistryObject<Item> SOLDERING_IRON = tab(ITEMS.register("soldering_iron",
-            () -> new SolderingIronItem(new Item.Properties().stacksTo(1))));
+            () -> new SolderingIronItem(props("soldering_iron").stacksTo(1))));
     public static final RegistryObject<Item> MULTIMETER = tab(ITEMS.register("multimeter",
-            () -> new MultimeterItem(new Item.Properties().stacksTo(1))));
+            () -> new MultimeterItem(props("multimeter").stacksTo(1))));
     public static final RegistryObject<Item> SCREWDRIVER = tab(ITEMS.register("screwdriver",
-            () -> new ScrewdriverItem(new Item.Properties().stacksTo(1))));
+            () -> new ScrewdriverItem(props("screwdriver").stacksTo(1))));
 
     // block items
     public static final RegistryObject<Item> TIN_ORE = block(ModBlocks.TIN_ORE);
@@ -48,7 +48,7 @@ public final class ModItems {
     public static final RegistryObject<Item> SOLDERING_STATION = block(ModBlocks.SOLDERING_STATION);
     public static final RegistryObject<Item> ELECTRONICS_WORKBENCH = block(ModBlocks.ELECTRONICS_WORKBENCH);
     public static final RegistryObject<Item> BURNT_COMPONENT = ITEMS.register("burnt_component",
-            () -> new BlockItem(ModBlocks.BURNT_COMPONENT.get(), new Item.Properties()));
+            () -> new BlockItem(ModBlocks.BURNT_COMPONENT.get(), props("burnt_component").useBlockDescriptionPrefix()));
 
     private static final Map<String, ValueSeries> SERIES = Map.of(
             "resistor", ValueSeries.RESISTOR,
@@ -63,16 +63,21 @@ public final class ModItems {
             String name = b.getId().getPath();
             ValueSeries s = SERIES.get(name);
             boolean battery = name.equals("battery");
-            tab(ITEMS.register(name, () -> new ComponentBlockItem(b.get(), new Item.Properties(), s, battery)));
+            tab(ITEMS.register(name, () -> new ComponentBlockItem(b.get(), props(name).useBlockDescriptionPrefix(), s, battery)));
         }
     }
 
     private static RegistryObject<Item> simple(String name) {
-        return tab(ITEMS.register(name, () -> new Item(new Item.Properties())));
+        return tab(ITEMS.register(name, () -> new Item(props(name))));
     }
 
     private static RegistryObject<Item> block(RegistryObject<Block> b) {
-        return tab(ITEMS.register(b.getId().getPath(), () -> new BlockItem(b.get(), new Item.Properties())));
+        String name = b.getId().getPath();
+        return tab(ITEMS.register(name, () -> new BlockItem(b.get(), props(name).useBlockDescriptionPrefix())));
+    }
+
+    private static Item.Properties props(String name) {
+        return new Item.Properties().setId(ITEMS.key(name));
     }
 
     private static <T extends Item> RegistryObject<T> tab(RegistryObject<T> ro) {

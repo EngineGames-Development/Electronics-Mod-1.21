@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "minecraft:sand"
-    },
-    {
-      "tag": "minecraft:sand"
-    },
-    {
-      "tag": "minecraft:coals"
-    }
+    "#minecraft:sand",
+    "#minecraft:sand",
+    "#minecraft:coals"
   ],
   "result": {
     "id": "electronicsmod:silica_blend",

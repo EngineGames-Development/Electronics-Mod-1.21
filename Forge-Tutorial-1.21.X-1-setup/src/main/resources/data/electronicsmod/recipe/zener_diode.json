@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "electronicsmod:diode"
-    },
-    {
-      "item": "minecraft:redstone"
-    }
+    "electronicsmod:diode",
+    "minecraft:redstone"
   ],
   "result": {
     "id": "electronicsmod:zener_diode",

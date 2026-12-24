@@ -3,7 +3,7 @@ package de.enginegames.electronicsmod.client;
 import de.enginegames.electronicsmod.blockentity.Loads;
 import de.enginegames.electronicsmod.menu.OscilloscopeMenu;
 import de.enginegames.electronicsmod.util.Units;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -13,9 +13,7 @@ public class OscilloscopeScreen extends AbstractContainerScreen<OscilloscopeMenu
     private static final int GRID_W = 200, GRID_H = 128, DIV_X = 10, DIV_Y = 8;
 
     public OscilloscopeScreen(OscilloscopeMenu menu, Inventory inv, Component title) {
-        super(menu, inv, title);
-        imageWidth = 216;
-        imageHeight = 184;
+        super(menu, inv, title, 216, 184);
     }
 
     @Override
@@ -30,14 +28,9 @@ public class OscilloscopeScreen extends AbstractContainerScreen<OscilloscopeMenu
         }
     }
 
-    @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
-        super.render(g, mouseX, mouseY, partial);
-        renderTooltip(g, mouseX, mouseY);
-    }
 
     @Override
-    protected void renderBg(GuiGraphics g, float partial, int mouseX, int mouseY) {
+    public void extractBackground(GuiGraphicsExtractor g) {
         int x = leftPos, y = topPos;
         g.fill(x, y, x + imageWidth, y + imageHeight, 0xFF20242A);
         g.fill(x + 2, y + 2, x + imageWidth - 2, y + imageHeight - 2, 0xFF3A4048);
@@ -74,14 +67,14 @@ public class OscilloscopeScreen extends AbstractContainerScreen<OscilloscopeMenu
     }
 
     @Override
-    protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(font, title, 8, 6, 0xE0E0E0, false);
+    protected void extractLabels(GuiGraphicsExtractor g) {
+        g.text(font, title, 8, 6, 0xFFE0E0E0, false);
         int tb = Loads.Oscilloscope.TIMEBASE_TICKS[clamp(menu.timebaseIndex(), Loads.Oscilloscope.TIMEBASE_TICKS.length)];
         double perDiv = tb * 0.05 * OscilloscopeMenu.SAMPLES / 10.0;
         double vdiv = Loads.Oscilloscope.VOLTS_PER_DIV[clamp(menu.vdivIndex(), Loads.Oscilloscope.VOLTS_PER_DIV.length)];
-        g.drawString(font, Units.format(perDiv, "s") + "/div", 112, 155, 0x9CFFA6, false);
-        g.drawString(font, Units.format(vdiv, "V") + "/div", 112, 166, 0x9CFFA6, false);
+        g.text(font, Units.format(perDiv, "s") + "/div", 112, 155, 0xFF9CFFA6, false);
+        g.text(font, Units.format(vdiv, "V") + "/div", 112, 166, 0xFF9CFFA6, false);
         String now = Units.format(menu.latest(), "V");
-        g.drawString(font, now, imageWidth - 8 - font.width(now), 6, 0xFFE070, false);
+        g.text(font, now, imageWidth - 8 - font.width(now), 6, 0xFFFFE070, false);
     }
 }

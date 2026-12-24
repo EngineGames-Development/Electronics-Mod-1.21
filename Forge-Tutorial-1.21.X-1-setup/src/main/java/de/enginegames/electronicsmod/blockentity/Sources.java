@@ -7,8 +7,8 @@ import de.enginegames.electronicsmod.sim.SimElement;
 import de.enginegames.electronicsmod.sim.VoltageSourceElement;
 import de.enginegames.electronicsmod.util.Units;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -159,8 +159,8 @@ public final class Sources {
                 on = !on;
             }
             if (level != null) level.playSound(null, worldPosition, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS, 0.5f, on ? 1.2f : 0.8f);
-            player.displayClientMessage(Component.translatable(on ? "message.electronicsmod.psu_on" : "message.electronicsmod.psu_off",
-                    Units.format(value, "V")), true);
+            player.sendOverlayMessage(Component.translatable(on ? "message.electronicsmod.psu_on" : "message.electronicsmod.psu_off",
+                    Units.format(value, "V")));
             sync();
         }
 
@@ -197,8 +197,8 @@ public final class Sources {
         }
 
         @Override
-        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider r) {
-            super.saveAdditional(tag, r);
+        protected void saveAdditional(ValueOutput tag) {
+            super.saveAdditional(tag);
             tag.putBoolean("on", on);
             tag.putBoolean("tripped", tripped);
             tag.putDouble("si", shownCurrent);
@@ -206,12 +206,12 @@ public final class Sources {
         }
 
         @Override
-        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
-            if (tag.contains("on")) on = tag.getBoolean("on");
-            tripped = tag.getBoolean("tripped");
-            shownCurrent = clamp(tag.getDouble("si"), -1e6, 1e6, 0);
-            shownVoltage = clamp(tag.getDouble("sv"), -1e6, 1e6, 0);
-            super.loadAdditional(tag, r);
+        protected void loadAdditional(ValueInput tag) {
+            on = tag.getBooleanOr("on", on);
+            tripped = tag.getBooleanOr("tripped", false);
+            shownCurrent = clamp(tag.getDoubleOr("si", 0), -1e6, 1e6, 0);
+            shownVoltage = clamp(tag.getDoubleOr("sv", 0), -1e6, 1e6, 0);
+            super.loadAdditional(tag);
         }
     }
 
@@ -269,7 +269,7 @@ public final class Sources {
             if (sneaking) ampIndex = (ampIndex + 1) % AMPLITUDES.length;
             else wave = (wave + 1) % WAVES.length;
             sync();
-            player.displayClientMessage(status(), true);
+            player.sendOverlayMessage(status());
         }
 
         @Override
@@ -291,19 +291,19 @@ public final class Sources {
         }
 
         @Override
-        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider r) {
-            super.saveAdditional(tag, r);
+        protected void saveAdditional(ValueOutput tag) {
+            super.saveAdditional(tag);
             tag.putInt("wave", wave);
             tag.putInt("freq", freqIndex);
             tag.putInt("amp", ampIndex);
         }
 
         @Override
-        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
-            wave = Math.floorMod(tag.getInt("wave"), WAVES.length);
-            if (tag.contains("freq")) freqIndex = Math.max(0, Math.min(FREQUENCIES.length - 1, tag.getInt("freq")));
-            if (tag.contains("amp")) ampIndex = Math.max(0, Math.min(AMPLITUDES.length - 1, tag.getInt("amp")));
-            super.loadAdditional(tag, r);
+        protected void loadAdditional(ValueInput tag) {
+            wave = Math.floorMod(tag.getIntOr("wave", 0), WAVES.length);
+            freqIndex = Math.max(0, Math.min(FREQUENCIES.length - 1, tag.getIntOr("freq", freqIndex)));
+            ampIndex = Math.max(0, Math.min(AMPLITUDES.length - 1, tag.getIntOr("amp", ampIndex)));
+            super.loadAdditional(tag);
         }
     }
 

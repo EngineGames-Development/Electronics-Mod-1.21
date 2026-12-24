@@ -6,15 +6,9 @@
     "WLW"
   ],
   "key": {
-    "S": {
-      "item": "electronicsmod:silicon_wafer"
-    },
-    "W": {
-      "item": "electronicsmod:copper_wire"
-    },
-    "L": {
-      "item": "minecraft:lapis_lazuli"
-    }
+    "S": "electronicsmod:silicon_wafer",
+    "W": "electronicsmod:copper_wire",
+    "L": "minecraft:lapis_lazuli"
   },
   "result": {
     "id": "electronicsmod:pnp_transistor",
