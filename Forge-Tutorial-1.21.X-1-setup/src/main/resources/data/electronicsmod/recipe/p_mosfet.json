@@ -6,15 +6,9 @@
     "WQW"
   ],
   "key": {
-    "S": {
-      "item": "electronicsmod:silicon_wafer"
-    },
-    "W": {
-      "item": "electronicsmod:copper_wire"
-    },
-    "Q": {
-      "item": "minecraft:quartz"
-    }
+    "S": "electronicsmod:silicon_wafer",
+    "W": "electronicsmod:copper_wire",
+    "Q": "minecraft:quartz"
   },
   "result": {
     "id": "electronicsmod:p_mosfet",

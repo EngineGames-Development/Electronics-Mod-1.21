@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "electronicsmod:circuit_topology_and_voltage",
+  "environment": "minecraft:default",
+  "structure": "electronicsmod:test_floor",
+  "max_ticks": 60
+}

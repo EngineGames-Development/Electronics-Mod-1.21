@@ -3,7 +3,7 @@ package de.enginegames.electronicsmod.client;
 import de.enginegames.electronicsmod.item.ComponentBlockItem;
 import de.enginegames.electronicsmod.menu.WorkbenchMenu;
 import de.enginegames.electronicsmod.util.ResistorColors;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -12,10 +12,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
     public WorkbenchScreen(WorkbenchMenu menu, Inventory inv, Component title) {
-        super(menu, inv, title);
-        imageWidth = 176;
-        imageHeight = 166;
-        inventoryLabelY = imageHeight - 94;
+        super(menu, inv, title, 176, 166);
     }
 
     @Override
@@ -31,14 +28,9 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
         }
     }
 
-    @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
-        super.render(g, mouseX, mouseY, partial);
-        renderTooltip(g, mouseX, mouseY);
-    }
 
     @Override
-    protected void renderBg(GuiGraphics g, float partial, int mouseX, int mouseY) {
+    public void extractBackground(GuiGraphicsExtractor g) {
         int x = leftPos, y = topPos;
         g.fill(x, y, x + imageWidth, y + imageHeight, 0xFF2B3A2E);
         g.fill(x + 2, y + 2, x + imageWidth - 2, y + imageHeight - 2, 0xFF3D5A40);
@@ -53,7 +45,7 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
         ItemStack stack = menu.input();
         if (stack.getItem() instanceof ComponentBlockItem cbi && cbi.series() != null) {
             double v = cbi.value(stack);
-            g.drawCenteredString(font, cbi.series().format(v), x + 88, y + 21, 0x7CFF7C);
+            g.centeredText(font, cbi.series().format(v), x + 88, y + 21, 0xFF7CFF7C);
             if (cbi.series().unit().equals("Ω")) {
                 for (int b = 0; b < 4; b++) {
                     int c = b < 3 ? ResistorColors.bandColor(v, b) : ResistorColors.GOLD;
@@ -61,19 +53,19 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
                 }
             }
         } else {
-            g.drawCenteredString(font, Component.translatable("gui.electronicsmod.insert_component"), x + 88, y + 25, 0x6FA06F);
+            g.centeredText(font, Component.translatable("gui.electronicsmod.insert_component"), x + 88, y + 25, 0xFF6FA06F);
         }
     }
 
-    private static void slot(GuiGraphics g, int x, int y) {
+    private static void slot(GuiGraphicsExtractor g, int x, int y) {
         g.fill(x, y, x + 18, y + 18, 0xFF1A1A1A);
         g.fill(x + 1, y + 1, x + 18, y + 18, 0xFFFFFFFF);
         g.fill(x + 1, y + 1, x + 17, y + 17, 0xFF8B8B8B);
     }
 
     @Override
-    protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(font, title, titleLabelX, titleLabelY, 0xE0FFE0, false);
-        g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xE0FFE0, false);
+    protected void extractLabels(GuiGraphicsExtractor g) {
+        g.text(font, title, titleLabelX, titleLabelY, 0xFFE0FFE0, false);
+        g.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xFFE0FFE0, false);
     }
 }

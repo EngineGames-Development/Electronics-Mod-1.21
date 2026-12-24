@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "electronicsmod:diode"
-    },
-    {
-      "item": "minecraft:glowstone_dust"
-    },
-    {
-      "item": "minecraft:white_dye"
-    }
+    "electronicsmod:diode",
+    "minecraft:glowstone_dust",
+    "minecraft:white_dye"
   ],
   "result": {
     "id": "electronicsmod:led_white",

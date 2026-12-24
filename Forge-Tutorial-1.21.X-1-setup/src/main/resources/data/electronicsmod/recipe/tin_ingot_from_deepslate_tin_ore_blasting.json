@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "item": "electronicsmod:deepslate_tin_ore"
-  },
+  "ingredient": "electronicsmod:deepslate_tin_ore",
   "result": {
     "id": "electronicsmod:tin_ingot"
   },

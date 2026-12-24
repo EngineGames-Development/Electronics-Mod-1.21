@@ -7,18 +7,10 @@
     "W W"
   ],
   "key": {
-    "L": {
-      "item": "electronicsmod:lcd_display"
-    },
-    "Y": {
-      "item": "minecraft:yellow_dye"
-    },
-    "P": {
-      "item": "electronicsmod:pcb"
-    },
-    "W": {
-      "item": "electronicsmod:copper_wire"
-    }
+    "L": "electronicsmod:lcd_display",
+    "Y": "minecraft:yellow_dye",
+    "P": "electronicsmod:pcb",
+    "W": "electronicsmod:copper_wire"
   },
   "result": {
     "id": "electronicsmod:multimeter",

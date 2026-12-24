@@ -6,15 +6,9 @@
     "NRN"
   ],
   "key": {
-    "S": {
-      "item": "minecraft:stick"
-    },
-    "N": {
-      "item": "minecraft:iron_nugget"
-    },
-    "R": {
-      "item": "electronicsmod:resistor"
-    }
+    "S": "minecraft:stick",
+    "N": "minecraft:iron_nugget",
+    "R": "electronicsmod:resistor"
   },
   "result": {
     "id": "electronicsmod:potentiometer",

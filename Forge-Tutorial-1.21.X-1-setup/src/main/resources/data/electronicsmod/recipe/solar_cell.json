@@ -7,15 +7,9 @@
     " W "
   ],
   "key": {
-    "G": {
-      "item": "minecraft:glass_pane"
-    },
-    "S": {
-      "item": "electronicsmod:silicon_wafer"
-    },
-    "W": {
-      "item": "electronicsmod:copper_wire"
-    }
+    "G": "minecraft:glass_pane",
+    "S": "electronicsmod:silicon_wafer",
+    "W": "electronicsmod:copper_wire"
   },
   "result": {
     "id": "electronicsmod:solar_cell",

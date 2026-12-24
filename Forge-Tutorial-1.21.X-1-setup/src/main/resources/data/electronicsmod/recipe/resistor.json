@@ -7,12 +7,8 @@
     "W"
   ],
   "key": {
-    "W": {
-      "item": "electronicsmod:copper_wire"
-    },
-    "F": {
-      "item": "electronicsmod:carbon_film"
-    }
+    "W": "electronicsmod:copper_wire",
+    "F": "electronicsmod:carbon_film"
   },
   "result": {
     "id": "electronicsmod:resistor",

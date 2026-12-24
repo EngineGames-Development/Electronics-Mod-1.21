@@ -26,8 +26,6 @@ way that suggests it is an official product.
 | Component | License | Notes |
 |---|---|---|
 | [Minecraft Forge](https://minecraftforge.net) / ForgeGradle | LGPL-2.1 | Mod loader and build plugin; players install Forge themselves |
-| Mojang official mappings | Mojang mapping license | Used at development time only, never redistributed |
-| [Parchment](https://parchmentmc.org) mappings | CC0-1.0 | Parameter names at development time only |
 | [Gradle](https://gradle.org) wrapper | Apache-2.0 | `gradle/wrapper/` |
 | [JUnit 5](https://junit.org/junit5/) | EPL-2.0 | Tests only |
 | [Blender](https://www.blender.org) | GPL-2.0-or-later | Tool used to build the models; models made with Blender are not covered by the GPL |

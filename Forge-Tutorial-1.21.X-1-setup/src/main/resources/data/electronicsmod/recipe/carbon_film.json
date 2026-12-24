@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "minecraft:coals"
-    },
-    {
-      "item": "minecraft:paper"
-    }
+    "#minecraft:coals",
+    "minecraft:paper"
   ],
   "result": {
     "id": "electronicsmod:carbon_film",

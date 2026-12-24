@@ -6,18 +6,10 @@
     "ITI"
   ],
   "key": {
-    "P": {
-      "item": "electronicsmod:pcb"
-    },
-    "L": {
-      "item": "electronicsmod:lcd_display"
-    },
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "T": {
-      "item": "minecraft:crafting_table"
-    }
+    "P": "electronicsmod:pcb",
+    "L": "electronicsmod:lcd_display",
+    "I": "minecraft:iron_ingot",
+    "T": "minecraft:crafting_table"
   },
   "result": {
     "id": "electronicsmod:electronics_workbench",

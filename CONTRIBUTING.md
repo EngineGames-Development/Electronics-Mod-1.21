@@ -4,7 +4,7 @@ Thanks for helping! Please keep pull requests small and focused.
 
 ## Development setup
 
-- Java 21, the Gradle wrapper does the rest: `cd Forge-Tutorial-1.21.X-1-setup && ./gradlew build`
+- Java 25, the Gradle wrapper does the rest: `cd Forge-Tutorial-1.21.X-1-setup && ./gradlew build`
 - Run the game: `./gradlew runClient`
 - Optional: Blender 4.x (models) and Python 3 with Pillow (textures)
 

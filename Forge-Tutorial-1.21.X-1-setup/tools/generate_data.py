@@ -118,6 +118,15 @@ def item_models():
     block_items["push_button"] = "push_button_off"
     for item, model in block_items.items():
         write(os.path.join(im, item + ".json"), {"parent": m(model)})
+    # 26.x: every item needs an item model definition that points to its model
+    defs = os.path.join(ASSETS, "items")
+    for item in SIMPLE_ITEMS + ["copper_wire", "soldering_iron"] + list(block_items):
+        model = {"type": "minecraft:model", "model": f"{MOD}:item/{item}"}
+        if item == "resistor":
+            # tint index 1..3 = colour bands, computed from the item's value (see ClientSetup.ResistorBand)
+            model["tints"] = [{"type": "minecraft:constant", "value": 16777215}] + \
+                             [{"type": f"{MOD}:resistor_band", "band": b} for b in range(3)]
+        write(os.path.join(defs, item + ".json"), {"model": model})
 
 
 # ------------------------------------------------------------------------------ loot
@@ -129,20 +138,18 @@ PLAIN_BLOCKS = ["copper_wire", "wire_crossover", "ground", "tin_block", "solderi
 def self_drop(name, copy=False):
     entry = {"type": "minecraft:item", "name": f"{MOD}:{name}"}
     if copy:
-        entry["functions"] = [{"function": "minecraft:copy_components", "source": "block_entity",
-                               "include": [f"{MOD}:value"]}]
+        entry["modifier"] = {"type": "minecraft:copy_components", "source": "block_entity", "include": [f"{MOD}:value"]}
     return {"type": "minecraft:block", "random_sequence": f"{MOD}:blocks/{name}", "pools": [{
-        "rolls": 1, "bonus_rolls": 0, "entries": [entry], "conditions": [{"condition": "minecraft:survives_explosion"}]}]}
+        "rolls": 1, "entries": [entry], "condition": {"type": "minecraft:survives_explosion"}}]}
 
 
 def ore_drop(name):
     return {"type": "minecraft:block", "random_sequence": f"{MOD}:blocks/{name}", "pools": [{
-        "rolls": 1, "bonus_rolls": 0, "entries": [{"type": "minecraft:alternatives", "children": [
-            {"type": "minecraft:item", "name": f"{MOD}:{name}", "conditions": [{"condition": "minecraft:match_tool", "predicate": {
-                "predicates": {"minecraft:enchantments": [{"enchantments": "minecraft:silk_touch", "levels": {"min": 1}}]}}}]},
-            {"type": "minecraft:item", "name": f"{MOD}:raw_tin", "functions": [
-                {"function": "minecraft:apply_bonus", "enchantment": "minecraft:fortune", "formula": "minecraft:ore_drops"},
-                {"function": "minecraft:explosion_decay"}]}]}]}]}
+        "rolls": 1, "entries": [{"type": "minecraft:alternatives", "children": [
+            {"type": "minecraft:item", "name": f"{MOD}:{name}", "condition": "minecraft:tool/can_silk_touch"},
+            {"type": "minecraft:item", "name": f"{MOD}:raw_tin", "modifier": [
+                {"type": "minecraft:apply_bonus", "enchantment": "minecraft:fortune", "formula": "minecraft:ore_drops"},
+                {"type": "minecraft:explosion_decay"}]}]}]}]}
 
 
 def loot():
@@ -158,9 +165,10 @@ def loot():
 
 # ------------------------------------------------------------------------------ recipes
 def ing(x):
+    """Minecraft 26.x ingredients are plain strings: "namespace:item" or "#namespace:tag"."""
     if x.startswith("#"):
-        return {"tag": x[1:]}
-    return {"item": x if ":" in x else f"{MOD}:{x}"}
+        return x
+    return x if ":" in x else f"{MOD}:{x}"
 
 
 def shaped(name, pattern, key, result, count=1, cat="misc"):
@@ -274,20 +282,20 @@ def tags():
     write(os.path.join(t, "minecraft", "tags", "block", "mineable", "pickaxe.json"), {"replace": False, "values": pick})
     write(os.path.join(t, "minecraft", "tags", "block", "mineable", "axe.json"), {"replace": False, "values": [f"{MOD}:electronics_workbench"]})
     write(os.path.join(t, "minecraft", "tags", "block", "needs_stone_tool.json"), {"replace": False, "values": pick[:3]})
-    write(os.path.join(t, "forge", "tags", "item", "ingots", "tin.json"), {"replace": False, "values": [f"{MOD}:tin_ingot"]})
-    write(os.path.join(t, "forge", "tags", "item", "nuggets", "tin.json"), {"replace": False, "values": [f"{MOD}:tin_nugget"]})
-    write(os.path.join(t, "forge", "tags", "item", "raw_materials", "tin.json"), {"replace": False, "values": [f"{MOD}:raw_tin"]})
-    write(os.path.join(t, "forge", "tags", "item", "ores", "tin.json"), {"replace": False, "values": [f"{MOD}:tin_ore", f"{MOD}:deepslate_tin_ore"]})
-    write(os.path.join(t, "forge", "tags", "block", "ores", "tin.json"), {"replace": False, "values": [f"{MOD}:tin_ore", f"{MOD}:deepslate_tin_ore"]})
+    write(os.path.join(t, "c", "tags", "item", "ingots", "tin.json"), {"replace": False, "values": [f"{MOD}:tin_ingot"]})
+    write(os.path.join(t, "c", "tags", "item", "nuggets", "tin.json"), {"replace": False, "values": [f"{MOD}:tin_nugget"]})
+    write(os.path.join(t, "c", "tags", "item", "raw_materials", "tin.json"), {"replace": False, "values": [f"{MOD}:raw_tin"]})
+    write(os.path.join(t, "c", "tags", "item", "ores", "tin.json"), {"replace": False, "values": [f"{MOD}:tin_ore", f"{MOD}:deepslate_tin_ore"]})
+    write(os.path.join(t, "c", "tags", "block", "ores", "tin.json"), {"replace": False, "values": [f"{MOD}:tin_ore", f"{MOD}:deepslate_tin_ore"]})
 
 
 def worldgen():
-    write(os.path.join(DATA, "worldgen", "configured_feature", "tin_ore.json"), {
-        "type": "minecraft:ore", "config": {"size": 9, "discard_chance_on_air_exposure": 0.0, "targets": [
+    write(os.path.join(DATA, "worldgen", "feature", "tin_ore.json"), {
+        "type": "minecraft:ore", "size": 9, "discard_chance_on_air_exposure": 0.0, "targets": [
             {"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:stone_ore_replaceables"},
-             "state": {"Name": f"{MOD}:tin_ore"}},
+             "state": f"{MOD}:tin_ore"},
             {"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:deepslate_ore_replaceables"},
-             "state": {"Name": f"{MOD}:deepslate_tin_ore"}}]}})
+             "state": f"{MOD}:deepslate_tin_ore"}]})
     write(os.path.join(DATA, "worldgen", "placed_feature", "tin_ore.json"), {
         "feature": f"{MOD}:tin_ore", "placement": [
             {"type": "minecraft:count", "count": 12},

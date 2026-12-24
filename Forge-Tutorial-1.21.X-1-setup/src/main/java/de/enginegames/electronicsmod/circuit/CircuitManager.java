@@ -1,7 +1,6 @@
 package de.enginegames.electronicsmod.circuit;
 
 import de.enginegames.electronicsmod.Config;
-import de.enginegames.electronicsmod.ElectronicsMod;
 import de.enginegames.electronicsmod.block.ElectricalBlock;
 import de.enginegames.electronicsmod.blockentity.ComponentBlockEntity;
 import de.enginegames.electronicsmod.sim.CircuitSolver;
@@ -14,8 +13,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -29,7 +26,6 @@ import java.util.Set;
  * Keeps track of all circuits in a level, rebuilds them when blocks change and
  * simulates every circuit once per game tick.
  */
-@Mod.EventBusSubscriber(modid = ElectronicsMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class CircuitManager {
     public static final double TICK_SECONDS = 0.05;
     private static final Map<ResourceKey<Level>, CircuitManager> MANAGERS = new HashMap<>();
@@ -61,16 +57,20 @@ public final class CircuitManager {
         return byPos.get(pos);
     }
 
-    @SubscribeEvent
-    public static void onLevelTick(TickEvent.LevelTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel sl)) return;
+    /** Hooks the manager into the game loop; called once from the mod constructor. */
+    public static void registerEvents() {
+        TickEvent.LevelTickEvent.Post.BUS.addListener(CircuitManager::onLevelTick);
+        ServerStoppedEvent.BUS.addListener(CircuitManager::onServerStopped);
+    }
+
+    private static void onLevelTick(TickEvent.LevelTickEvent.Post event) {
+        if (!(event.level() instanceof ServerLevel sl)) return;
         CircuitManager m = MANAGERS.get(sl.dimension());
         if (m == null || m.level != sl) return;
         m.tick();
     }
 
-    @SubscribeEvent
-    public static void onServerStopped(ServerStoppedEvent event) {
+    private static void onServerStopped(ServerStoppedEvent event) {
         MANAGERS.clear();
     }
 
@@ -256,6 +256,23 @@ public final class CircuitManager {
     /** Number of circuits currently tracked (for tests and debugging). */
     public int circuitCount() {
         return circuits.size();
+    }
+
+    /** Number of live circuits that own at least one block inside the given box (inclusive). */
+    public int circuitCountWithin(BlockPos min, BlockPos max) {
+        rebuildIfNeeded();
+        int n = 0;
+        for (Circuit c : circuits) {
+            if (c.removed) continue;
+            for (BlockPos p : c.nodeMap.keySet()) {
+                if (p.getX() >= min.getX() && p.getX() <= max.getX() && p.getY() >= min.getY() && p.getY() <= max.getY()
+                        && p.getZ() >= min.getZ() && p.getZ() <= max.getZ()) {
+                    n++;
+                    break;
+                }
+            }
+        }
+        return n;
     }
 
     private static int[] keysFor(Map<BlockPos, int[]> keys, UnionFind uf, BlockPos p, BlockState state, ElectricalBlock eb) {

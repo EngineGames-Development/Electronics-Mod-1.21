@@ -6,18 +6,10 @@
     "WPW"
   ],
   "key": {
-    "S": {
-      "item": "electronicsmod:silicon_wafer"
-    },
-    "R": {
-      "item": "minecraft:redstone"
-    },
-    "W": {
-      "item": "electronicsmod:copper_wire"
-    },
-    "P": {
-      "item": "electronicsmod:pcb"
-    }
+    "S": "electronicsmod:silicon_wafer",
+    "R": "minecraft:redstone",
+    "W": "electronicsmod:copper_wire",
+    "P": "electronicsmod:pcb"
   },
   "result": {
     "id": "electronicsmod:op_amp",

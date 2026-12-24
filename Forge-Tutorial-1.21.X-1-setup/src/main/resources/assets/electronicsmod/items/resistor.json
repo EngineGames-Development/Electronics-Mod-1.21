@@ -1,0 +1,24 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "electronicsmod:item/resistor",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 16777215
+      },
+      {
+        "type": "electronicsmod:resistor_band",
+        "band": 0
+      },
+      {
+        "type": "electronicsmod:resistor_band",
+        "band": 1
+      },
+      {
+        "type": "electronicsmod:resistor_band",
+        "band": 2
+      }
+    ]
+  }
+}
