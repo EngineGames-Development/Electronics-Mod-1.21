@@ -6,15 +6,9 @@
     "PGP"
   ],
   "key": {
-    "W": {
-      "item": "electronicsmod:copper_wire"
-    },
-    "P": {
-      "item": "minecraft:paper"
-    },
-    "G": {
-      "item": "minecraft:green_dye"
-    }
+    "W": "electronicsmod:copper_wire",
+    "P": "minecraft:paper",
+    "G": "minecraft:green_dye"
   },
   "result": {
     "id": "electronicsmod:pcb",

@@ -74,10 +74,22 @@ public final class ModBlockEntities {
     private static <T extends net.minecraft.world.level.block.entity.BlockEntity> RegistryObject<BlockEntityType<T>> reg(
             String name, BlockEntityType.BlockEntitySupplier<T> factory, Supplier<? extends Block>... blocks) {
         return TYPES.register(name, () -> {
-            Block[] arr = new Block[blocks.length];
-            for (int i = 0; i < blocks.length; i++) arr[i] = blocks[i].get();
-            return BlockEntityType.Builder.<T>of(factory, arr).build(null);
+            java.util.Set<Block> set = new java.util.HashSet<>();
+            for (Supplier<? extends Block> b : blocks) set.add(b.get());
+            return new OpOnlyType<>(factory, set);
         });
+    }
+
+    /** Raw block entity data (block_entity_data component) may only be set by operators. */
+    private static final class OpOnlyType<T extends net.minecraft.world.level.block.entity.BlockEntity> extends BlockEntityType<T> {
+        OpOnlyType(BlockEntityType.BlockEntitySupplier<? extends T> factory, java.util.Set<Block> blocks) {
+            super(factory, blocks);
+        }
+
+        @Override
+        public boolean onlyOpCanSetNbt() {
+            return true;
+        }
     }
 
     private ModBlockEntities() {

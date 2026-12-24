@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "electronicsmod:unsoldered_parts_do_not_conduct",
+  "environment": "minecraft:default",
+  "structure": "electronicsmod:test_floor",
+  "max_ticks": 40
+}

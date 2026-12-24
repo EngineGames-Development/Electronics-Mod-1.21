@@ -11,8 +11,6 @@ import de.enginegames.electronicsmod.sim.LogicGateElement;
 import de.enginegames.electronicsmod.sim.RegulatorElement;
 import de.enginegames.electronicsmod.sim.ZenerElement;
 import de.enginegames.electronicsmod.util.ValueSeries;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import de.enginegames.electronicsmod.sim.BjtElement;
 import de.enginegames.electronicsmod.sim.DiodeElement;
 import de.enginegames.electronicsmod.sim.MosfetElement;
@@ -20,6 +18,8 @@ import de.enginegames.electronicsmod.sim.OpAmpElement;
 import de.enginegames.electronicsmod.sim.SimElement;
 import de.enginegames.electronicsmod.util.Units;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
@@ -258,15 +258,15 @@ public final class Semiconductors {
         }
 
         @Override
-        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider r) {
-            super.saveAdditional(tag, r);
+        protected void saveAdditional(ValueOutput tag) {
+            super.saveAdditional(tag);
             tag.putBoolean("out", el.output());
         }
 
         @Override
-        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider r) {
-            super.loadAdditional(tag, r);
-            if (tag.contains("out")) el.setOutput(tag.getBoolean("out"));
+        protected void loadAdditional(ValueInput tag) {
+            super.loadAdditional(tag);
+            el.setOutput(tag.getBooleanOr("out", el.output()));
         }
     }
 }

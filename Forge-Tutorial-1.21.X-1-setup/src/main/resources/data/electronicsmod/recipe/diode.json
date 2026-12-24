@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "electronicsmod:silicon_wafer"
-    },
-    {
-      "item": "electronicsmod:copper_wire"
-    },
-    {
-      "item": "electronicsmod:copper_wire"
-    }
+    "electronicsmod:silicon_wafer",
+    "electronicsmod:copper_wire",
+    "electronicsmod:copper_wire"
   ],
   "result": {
     "id": "electronicsmod:diode",

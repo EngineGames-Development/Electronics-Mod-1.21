@@ -44,7 +44,7 @@ public class SolderingIronItem extends Item implements ElectronicsTool {
     }
 
     public static void setHeat(ItemStack stack, int heat) {
-        stack.set(ModDataComponents.HEAT.get(), Mth.clamp(heat, ROOM, MAX_HEAT));
+        stack.set(ModDataComponents.HEAT.get(), Math.max(ROOM, Math.min(MAX_HEAT, heat)));
     }
 
     @Override
@@ -57,21 +57,21 @@ public class SolderingIronItem extends Item implements ElectronicsTool {
         if (player == null) return InteractionResult.PASS;
 
         if (state.getBlock() instanceof SolderingStationBlock) {
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 setHeat(iron, MAX_HEAT);
                 level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.4f, 1.8f);
-                player.displayClientMessage(Component.translatable("message.electronicsmod.iron_heated", MAX_HEAT).withStyle(ChatFormatting.GOLD), true);
+                player.sendOverlayMessage(Component.translatable("message.electronicsmod.iron_heated", MAX_HEAT).withStyle(ChatFormatting.GOLD));
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.SUCCESS;
         }
 
         if (!(state.getBlock() instanceof ComponentBlock cb) || !cb.needsSoldering()) return InteractionResult.PASS;
-        if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
 
         boolean soldered = state.getValue(ComponentBlock.SOLDERED);
         int heat = heat(iron);
         if (heat < MIN_SOLDER_HEAT) {
-            player.displayClientMessage(Component.translatable("message.electronicsmod.iron_cold", heat, MIN_SOLDER_HEAT).withStyle(ChatFormatting.RED), true);
+            player.sendOverlayMessage(Component.translatable("message.electronicsmod.iron_cold", heat, MIN_SOLDER_HEAT).withStyle(ChatFormatting.RED));
             return InteractionResult.CONSUME;
         }
         if (soldered) {
@@ -79,20 +79,20 @@ public class SolderingIronItem extends Item implements ElectronicsTool {
                 level.setBlock(pos, state.setValue(ComponentBlock.SOLDERED, false), Block.UPDATE_ALL);
                 setHeat(iron, heat - HEAT_PER_JOINT);
                 effects((ServerLevel) level, pos);
-                player.displayClientMessage(Component.translatable("message.electronicsmod.desoldered").withStyle(ChatFormatting.YELLOW), true);
+                player.sendOverlayMessage(Component.translatable("message.electronicsmod.desoldered").withStyle(ChatFormatting.YELLOW));
             } else {
-                player.displayClientMessage(Component.translatable("message.electronicsmod.already_soldered"), true);
+                player.sendOverlayMessage(Component.translatable("message.electronicsmod.already_soldered"));
             }
             return InteractionResult.CONSUME;
         }
         if (!player.getAbilities().instabuild && !consumeSolder(player)) {
-            player.displayClientMessage(Component.translatable("message.electronicsmod.no_solder").withStyle(ChatFormatting.RED), true);
+            player.sendOverlayMessage(Component.translatable("message.electronicsmod.no_solder").withStyle(ChatFormatting.RED));
             return InteractionResult.CONSUME;
         }
         level.setBlock(pos, state.setValue(ComponentBlock.SOLDERED, true), Block.UPDATE_ALL);
         setHeat(iron, heat - HEAT_PER_JOINT);
         effects((ServerLevel) level, pos);
-        player.displayClientMessage(Component.translatable("message.electronicsmod.soldered").withStyle(ChatFormatting.GREEN), true);
+        player.sendOverlayMessage(Component.translatable("message.electronicsmod.soldered").withStyle(ChatFormatting.GREEN));
         return InteractionResult.CONSUME;
     }
 
@@ -115,8 +115,9 @@ public class SolderingIronItem extends Item implements ElectronicsTool {
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        if (level.isClientSide || level.getGameTime() % 3 != 0) return;
+    public void inventoryTick(ItemStack stack, net.minecraft.server.level.ServerLevel level, Entity entity,
+                              net.minecraft.world.entity.EquipmentSlot slot) {
+        if (level.getGameTime() % 3 != 0) return;
         int heat = heat(stack);
         if (heat > ROOM) setHeat(stack, heat - 1);
     }
@@ -142,10 +143,11 @@ public class SolderingIronItem extends Item implements ElectronicsTool {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, TooltipContext ctx, net.minecraft.world.item.component.TooltipDisplay display,
+                                java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
         int heat = heat(stack);
-        tooltip.add(Component.translatable("tooltip.electronicsmod.temperature", heat)
+        tooltip.accept(Component.translatable("tooltip.electronicsmod.temperature", heat)
                 .withStyle(heat >= MIN_SOLDER_HEAT ? ChatFormatting.GOLD : ChatFormatting.BLUE));
-        tooltip.add(Component.translatable("item.electronicsmod.soldering_iron.desc").withStyle(ChatFormatting.GRAY));
+        tooltip.accept(Component.translatable("item.electronicsmod.soldering_iron.desc").withStyle(ChatFormatting.GRAY));
     }
 }

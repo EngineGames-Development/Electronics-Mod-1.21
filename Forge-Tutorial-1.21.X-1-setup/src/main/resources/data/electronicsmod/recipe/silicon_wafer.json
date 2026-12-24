@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "electronicsmod:silicon"
-    },
-    {
-      "item": "electronicsmod:silicon"
-    },
-    {
-      "item": "minecraft:redstone"
-    }
+    "electronicsmod:silicon",
+    "electronicsmod:silicon",
+    "minecraft:redstone"
   ],
   "result": {
     "id": "electronicsmod:silicon_wafer",

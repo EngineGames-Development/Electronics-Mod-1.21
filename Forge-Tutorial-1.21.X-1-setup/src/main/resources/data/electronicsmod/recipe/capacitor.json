@@ -6,15 +6,9 @@
     "W W"
   ],
   "key": {
-    "P": {
-      "item": "minecraft:paper"
-    },
-    "I": {
-      "item": "minecraft:iron_nugget"
-    },
-    "W": {
-      "item": "electronicsmod:copper_wire"
-    }
+    "P": "minecraft:paper",
+    "I": "minecraft:iron_nugget",
+    "W": "electronicsmod:copper_wire"
   },
   "result": {
     "id": "electronicsmod:capacitor",

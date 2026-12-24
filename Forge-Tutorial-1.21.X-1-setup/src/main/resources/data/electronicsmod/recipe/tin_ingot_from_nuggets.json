@@ -7,9 +7,7 @@
     "NNN"
   ],
   "key": {
-    "N": {
-      "item": "electronicsmod:tin_nugget"
-    }
+    "N": "electronicsmod:tin_nugget"
   },
   "result": {
     "id": "electronicsmod:tin_ingot",

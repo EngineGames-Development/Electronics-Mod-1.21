@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "item": "electronicsmod:raw_tin"
-  },
+  "ingredient": "electronicsmod:raw_tin",
   "result": {
     "id": "electronicsmod:tin_ingot"
   },

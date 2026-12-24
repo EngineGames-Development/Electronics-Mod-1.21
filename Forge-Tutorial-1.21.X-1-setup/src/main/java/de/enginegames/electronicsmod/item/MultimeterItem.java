@@ -17,7 +17,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -61,22 +60,22 @@ public class MultimeterItem extends Item implements ElectronicsTool {
         Mode next = Mode.values()[(mode(stack).ordinal() + 1) % Mode.values().length];
         stack.set(ModDataComponents.METER_MODE.get(), next.ordinal());
         player.level().playSound(null, player.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.3f, 1.8f);
-        player.displayClientMessage(Component.translatable("message.electronicsmod.meter_mode",
-                Component.translatable("meter.electronicsmod." + next.name().toLowerCase())).withStyle(ChatFormatting.AQUA), true);
+        player.sendOverlayMessage(Component.translatable("message.electronicsmod.meter_mode",
+                Component.translatable("meter.electronicsmod." + next.name().toLowerCase())).withStyle(ChatFormatting.AQUA));
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             if (player.isShiftKeyDown()) {
                 stack.remove(ModDataComponents.PROBE.get());
-                player.displayClientMessage(Component.translatable("message.electronicsmod.probe_removed"), true);
+                player.sendOverlayMessage(Component.translatable("message.electronicsmod.probe_removed"));
             } else {
                 cycle(stack, player);
             }
         }
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     @Override
@@ -84,20 +83,20 @@ public class MultimeterItem extends Item implements ElectronicsTool {
         Player player = ctx.getPlayer();
         if (player == null) return InteractionResult.PASS;
         Level level = ctx.getLevel();
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             ItemStack stack = ctx.getItemInHand();
             BlockState state = level.getBlockState(ctx.getClickedPos());
             if (player.isShiftKeyDown() && state.getBlock() instanceof ElectricalBlock eb) {
                 int t = terminalAtHit(eb, state, ctx.getClickedPos(), ctx.getClickLocation());
                 stack.set(ModDataComponents.PROBE.get(), new ModDataComponents.Probe(ctx.getClickedPos().immutable(), t));
-                player.displayClientMessage(Component.translatable("message.electronicsmod.probe_set",
-                        Component.translatable("terminal.electronicsmod." + eb.terminalName(state, t))).withStyle(ChatFormatting.GRAY), true);
-                level.playSound(null, ctx.getClickedPos(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 0.4f, 2f);
+                player.sendOverlayMessage(Component.translatable("message.electronicsmod.probe_set",
+                        Component.translatable("terminal.electronicsmod." + eb.terminalName(state, t))).withStyle(ChatFormatting.GRAY));
+                level.playSound(null, ctx.getClickedPos(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.4f, 2f);
             } else {
                 cycle(stack, player);
             }
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     /** Picks the terminal on the side of the block closest to where the player is pointing. */
@@ -118,14 +117,15 @@ public class MultimeterItem extends Item implements ElectronicsTool {
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        if (!selected || level.isClientSide || !(entity instanceof ServerPlayer player) || level.getGameTime() % 4 != 0) return;
+    public void inventoryTick(ItemStack stack, net.minecraft.server.level.ServerLevel level, Entity entity,
+                              net.minecraft.world.entity.EquipmentSlot slot) {
+        if (slot != net.minecraft.world.entity.EquipmentSlot.MAINHAND || !(entity instanceof ServerPlayer player) || level.getGameTime() % 4 != 0) return;
         HitResult hit = player.pick(player.blockInteractionRange(), 1f, false);
         if (!(hit instanceof BlockHitResult bhr) || hit.getType() != HitResult.Type.BLOCK) return;
         BlockPos pos = bhr.getBlockPos();
         BlockState state = level.getBlockState(pos);
         if (!(state.getBlock() instanceof ElectricalBlock eb)) return;
-        player.displayClientMessage(reading(stack, (ServerLevel) level, pos, state, eb, bhr.getLocation()), true);
+        player.sendOverlayMessage(reading(stack, level, pos, state, eb, bhr.getLocation()));
     }
 
     private static Component reading(ItemStack stack, ServerLevel level, BlockPos pos, BlockState state, ElectricalBlock eb, Vec3 hitLoc) {
@@ -190,13 +190,14 @@ public class MultimeterItem extends Item implements ElectronicsTool {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.electronicsmod.meter_mode",
+    public void appendHoverText(ItemStack stack, TooltipContext ctx, net.minecraft.world.item.component.TooltipDisplay display,
+                                java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
+        tooltip.accept(Component.translatable("tooltip.electronicsmod.meter_mode",
                 Component.translatable("meter.electronicsmod." + mode(stack).name().toLowerCase())).withStyle(ChatFormatting.AQUA));
         ModDataComponents.Probe probe = stack.get(ModDataComponents.PROBE.get());
         if (probe != null) {
-            tooltip.add(Component.translatable("tooltip.electronicsmod.probe_at", probe.pos().toShortString()).withStyle(ChatFormatting.DARK_GRAY));
+            tooltip.accept(Component.translatable("tooltip.electronicsmod.probe_at", probe.pos().toShortString()).withStyle(ChatFormatting.DARK_GRAY));
         }
-        tooltip.add(Component.translatable("item.electronicsmod.multimeter.desc").withStyle(ChatFormatting.GRAY));
+        tooltip.accept(Component.translatable("item.electronicsmod.multimeter.desc").withStyle(ChatFormatting.GRAY));
     }
 }

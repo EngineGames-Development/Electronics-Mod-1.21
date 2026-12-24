@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "electronicsmod:silicon_wafer"
-    },
-    {
-      "item": "electronicsmod:silicon_wafer"
-    },
-    {
-      "item": "minecraft:redstone_torch"
-    },
-    {
-      "item": "electronicsmod:pcb"
-    }
+    "electronicsmod:silicon_wafer",
+    "electronicsmod:silicon_wafer",
+    "minecraft:redstone_torch",
+    "electronicsmod:pcb"
   ],
   "result": {
     "id": "electronicsmod:logic_nand",

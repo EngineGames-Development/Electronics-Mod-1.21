@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:lever"
-    },
-    {
-      "item": "electronicsmod:copper_wire"
-    },
-    {
-      "item": "electronicsmod:copper_wire"
-    }
+    "minecraft:lever",
+    "electronicsmod:copper_wire",
+    "electronicsmod:copper_wire"
   ],
   "result": {
     "id": "electronicsmod:toggle_switch",

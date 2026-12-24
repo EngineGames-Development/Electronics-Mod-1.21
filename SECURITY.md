@@ -4,7 +4,8 @@
 
 | Version | Minecraft | Forge | Supported |
 |---|---|---|---|
-| 0.2.x | 1.21 | 51.0.32+ | ✅ |
+| 0.3.x | 26.4.1 | 68.0.1+ | ✅ |
+| 0.2.x | 1.21 | 51.0.32+ | ❌ |
 | < 0.2 | 1.21 | | ❌ |
 
 Only the latest release receives security fixes.
@@ -57,5 +58,5 @@ a server where the player is already trusted; bugs in Minecraft, Forge or other 
 - No network access, no file access, no reflection, no command execution, no deserialization of
   untrusted data besides Minecraft's own NBT/codecs.
 - Developer tools (showcase world builder, GameTests) are excluded from the release jar.
-- Build plugins and dependencies use exact versions; CI validates the Gradle wrapper and runs with
-  read-only permissions.
+- Build plugins and dependencies use exact versions; the Gradle distribution is checked against its
+  official SHA-256; CI validates the Gradle wrapper and runs with read-only permissions.
