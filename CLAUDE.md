@@ -5,7 +5,7 @@ Guidance for Claude (and humans) working on this repository.
 ## Project
 
 Electronics Mod for **Minecraft 26.4.1 / Forge 68.0.1**, mod id `electronicsmod`, **Java 25**,
-Gradle 9.7.1, ForgeGradle 7. (Versions up to 0.2.0 targeted Minecraft 1.21 / Forge 51.)
+Gradle 9.9.4, ForgeGradle 7. (Versions up to 0.2.0 targeted Minecraft 1.21 / Forge 51.)
 Real circuit simulation (Modified Nodal Analysis) with soldering, multimeter, lab power supply,
 function generator, oscilloscope, logic gates. The user is German-speaking: talk to them in German,
 keep code, comments and commit messages in English, and every player-facing text in **both**
