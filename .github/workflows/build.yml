@@ -22,7 +22,7 @@ jobs:
         working-directory: Forge-Tutorial-1.21.X-1-setup
     steps:
       # Actions are pinned to commit SHAs (supply-chain hardening); Dependabot keeps them up to date.
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
