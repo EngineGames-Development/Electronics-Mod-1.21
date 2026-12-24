@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Build: Gradle wrapper 9.9.4 (was 9.7.1), JUnit 6.1.3 for the simulator tests (was 5.10.2).
+
 ## 0.3.0
 
 - **Ported to Minecraft 26.4.1 / Forge 68.0.1** (Java 25, Gradle 9.7.1, ForgeGradle 7). The 1.21 version
